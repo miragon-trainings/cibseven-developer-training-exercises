@@ -7,7 +7,7 @@
     "lint:bpmn": "bpmnlint --max-warnings=0 \"models/**/*.bpmn\" \"services/**/src/main/resources/bpmn/*.bpmn\" \"solutions/**/*.bpmn\""
   },
   "devDependencies": {
-    "@miragon/bpmnlint-plugin-rules": "0.5.0",
-    "bpmnlint": "11.13.0"
+    "@miragon/bpmnlint-plugin-rules": "0.24.1",
+    "bpmnlint": "12.1.1"
   }
 }

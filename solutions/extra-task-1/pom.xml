@@ -30,7 +30,7 @@
     <properties>
         <!-- bpm-crafters process-engine-api: engine-neutral abstraction layer -->
         <process-engine-api.version>1.8</process-engine-api.version>
-        <process-engine-worker.version>0.8.5</process-engine-worker.version>
+        <process-engine-worker.version>0.9.0</process-engine-worker.version>
         <process-engine-adapter-cib7.version>2026.11.2</process-engine-adapter-cib7.version>
     </properties>
 

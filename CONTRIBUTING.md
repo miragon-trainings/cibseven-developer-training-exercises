@@ -73,6 +73,14 @@ bash .github/scripts/check-load-solution.sh baseline
 bash .github/scripts/check-load-solution.sh load 03
 ```
 
+## Changing a dependency
+
+The tests run on the test classpath, so they cannot show a dependency that is missing when a service runs. CI therefore starts every solution service once on its runtime classpath (the logistics services next to their engine host). After changing a dependency, run the same check locally after `./mvnw verify`:
+
+```bash
+bash .github/scripts/check-service-startup.sh
+```
+
 ## Changing an exercise
 
 Structure, language and quality criteria of the exercise descriptions are in [`docs/aufgaben-template.md`](docs/aufgaben-template.md) (German). Change the English and the German version together, and review the result with the `aufgaben-review` Claude Code skill in `.claude/skills/`.

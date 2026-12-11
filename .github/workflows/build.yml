@@ -40,6 +40,12 @@ jobs:
       - name: Build
         run: ./mvnw clean verify
 
+      # The tests run on the test classpath, where test-scoped dependencies can hide one that is
+      # missing at runtime (e.g. spring-tx after the process-engine-worker 0.9.0 bump). So start every
+      # solution service once on its runtime classpath, the way participants run it.
+      - name: Start every solution service
+        run: bash .github/scripts/check-service-startup.sh
+
       # The Aufgabe-7 worker template lives under templates/ and is not part of the default reactor
       # (so services/ stays clean for exercises 0–6). Compile it here so the starter never rots. Its pom
       # targets its final home (services/logistics-service), so we install the root pom first to resolve

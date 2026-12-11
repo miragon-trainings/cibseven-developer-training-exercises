@@ -130,6 +130,13 @@ All exercises use the MiraVelo Inner Circle membership ("Membership") from Aufga
 
 Workflow: register → send confirmation mail → wait for confirmation (with timer retry/abort) → send welcome mail.
 
+## Start-up check
+
+CI runs `.github/scripts/check-service-startup.sh` after `./mvnw clean verify`: it starts every solution
+service once on its runtime classpath (the logistics services next to their engine host, which must then
+hold `sendWelcomeKit`). Tests run on the test classpath, where test-scoped deps can hide a dependency
+missing at runtime. Run it locally after changing a dependency.
+
 ## Architecture Rules (ArchUnit)
 
 Architecture constraints are verified at test time. Domain classes must have zero framework imports; adapters must only depend on application ports. Run `./mvnw test -Dtest=ArchitectureTest` to verify.

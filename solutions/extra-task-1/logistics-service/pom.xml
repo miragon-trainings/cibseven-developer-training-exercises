@@ -40,6 +40,12 @@
             <artifactId>process-engine-worker-spring-boot-starter</artifactId>
             <version>${process-engine-worker.version}</version>
         </dependency>
+        <!-- spring-tx: the worker library needs it at runtime but declares it 'provided' (since 0.9.0);
+             this service has no database, so nothing else brings it -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-tx</artifactId>
+        </dependency>
         <!-- CIB Seven adapter: plugs the process-engine-api onto the REMOTE engine via /engine-rest -->
         <dependency>
             <groupId>dev.bpm-crafters.process-engine-adapters</groupId>

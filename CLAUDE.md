@@ -94,8 +94,9 @@ Multi-module Maven project:
 - `docs/` — Per-exercise instructions (`exercise-00.md … exercise-07.md`, `exercise-04-addon.md`, `extra-task-1.md`) + assets.
 - `solutions/exercise-{01-07}/` + `solutions/extra-task-1/` — Cumulative solutions, each building on the previous.
   Extra Task 1 is nested like Exercise 7: `process-application/` (process-engine-api via the CIB seven embedded
-  adapter) + `logistics-service/` (process-engine-api via the CIB seven remote adapter; deploys its model itself
-  through the `DeploymentApi`, since the worker library's auto-deployment doesn't trigger with the remote adapter).
+  adapter) + `logistics-service/` (process-engine-api via the CIB seven remote adapter; its model is deployed by
+  the worker library's auto-deployment, `worker.deployment.enabled`, which runs in the process-engine-api lifecycle
+  and so works with the remote adapter since process-engine-worker 0.9.0).
   Exercise 7 is nested into two sub-services: `solutions/exercise-07/process-application/` (the generic
   engine host, which additively broadcasts `Signal_MemberActivated`) + `solutions/exercise-07/logistics-service/`
   (the remote owner of the `sendWelcomeKit` process; uses the CIB seven community REST client).

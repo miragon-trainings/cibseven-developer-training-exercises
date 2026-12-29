@@ -137,6 +137,11 @@ service once on its runtime classpath (the logistics services next to their engi
 hold `sendWelcomeKit`). Tests run on the test classpath, where test-scoped deps can hide a dependency
 missing at runtime. Run it locally after changing a dependency.
 
+## Generated process API
+
+From Exercise 4 on, the solutions commit the process API that bpmn-to-code generates into `adapter/process/`. After
+changing a solution's `.bpmn`, run `./mvnw generate-sources` and commit the result; CI fails when it is out of date.
+
 ## Architecture Rules (ArchUnit)
 
 Architecture constraints are verified at test time by the `ArchitectureTest` of `services/process-application` (and its starter copy), `solutions/extra-task-1/process-application` and `solutions/extra-task-1/logistics-service`. Domain classes must have zero framework imports; adapters must only depend on application ports. Run `./mvnw test -Dtest=ArchitectureTest -Dsurefire.failIfNoSpecifiedTests=false` to verify; the flag skips the modules without that test.

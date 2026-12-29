@@ -21,7 +21,7 @@ cd solutions/exercise-01 && ../../mvnw spring-boot:run
 ./mvnw test
 
 # Run a single test class
-./mvnw test -Dtest=<TestClassName>
+./mvnw test -Dtest=<TestClassName> -Dsurefire.failIfNoSpecifiedTests=false
 ```
 
 CIB Seven Cockpit: `http://localhost:8080/webapp/#/seven/auth/start` (admin/admin)
@@ -38,7 +38,7 @@ The running app locks the file — external DB tools cannot open it meanwhile (u
 
 ## Architecture
 
-Hexagonal architecture (ports & adapters) enforced at build time via ArchUnit tests:
+Hexagonal architecture (ports & adapters), enforced at build time via ArchUnit tests (see "Architecture Rules" for the modules covered):
 
 ```
 REST / JavaDelegates           Application              CIB7 / Database
@@ -139,4 +139,6 @@ missing at runtime. Run it locally after changing a dependency.
 
 ## Architecture Rules (ArchUnit)
 
-Architecture constraints are verified at test time. Domain classes must have zero framework imports; adapters must only depend on application ports. Run `./mvnw test -Dtest=ArchitectureTest` to verify.
+Architecture constraints are verified at test time by the `ArchitectureTest` of `services/process-application` (and its starter copy), `solutions/extra-task-1/process-application` and `solutions/extra-task-1/logistics-service`. Domain classes must have zero framework imports; adapters must only depend on application ports. Run `./mvnw test -Dtest=ArchitectureTest -Dsurefire.failIfNoSpecifiedTests=false` to verify; the flag skips the modules without that test.
+
+The solutions `exercise-01` to `exercise-07` have no `ArchitectureTest` of their own. To check one, load it into `services/process-application` (`load-solution`); the module's test stays in place.

@@ -150,6 +150,6 @@ The task backs up your state under `services/process-application/.load-solution-
 
 ## Next step
 
-In Exercise 2 the placeholders become a real User Task and a Service Task.
+In Exercise 2 the placeholders become a real User Task and a Send Task.
 
 ➡️ [Next: Exercise 2](exercise-02.md)

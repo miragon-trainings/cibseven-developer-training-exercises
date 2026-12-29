@@ -98,16 +98,16 @@ import io.miragon.bpmn.runtime.path.PathWalk;
 var happyPath = PathWalk.from(FlowNodes.startEventSubmitRegistration())
         .then(next -> next.serviceTaskClaimMembership())
         .then(next -> next.gatewayHasEmptySpots())
-        .then(next -> next.serviceTaskSendConfirmationMail())
+        .then(next -> next.sendTaskSendConfirmationMail())
         .then(next -> next.userTaskConfirmMembership())
-        .then(next -> next.serviceTaskSendWelcomeMail())
+        .then(next -> next.sendTaskSendWelcomeMail())
         .end(next -> next.endEventMembershipConfirmed());
 
 assertThat(instance)
         .isEnded()
         .hasPassedInOrder(happyPath.getIds())
         .hasNotPassed(
-                FlowNodes.ServiceTaskSendRejectionMail.ELEMENT_ID,
+                FlowNodes.SendTaskSendRejectionMail.ELEMENT_ID,
                 FlowNodes.EndEventMembershipRejected.ELEMENT_ID);
 ```
 
@@ -148,7 +148,7 @@ Mach zwei Gegenproben, jeweils gefolgt von `generate-sources`:
 
 1. Benenne ein Element im Modell um. Die Konstante verschwindet, der Test kompiliert nicht mehr.
 2. Mach das rückgängig und hänge einen Sequenzfluss um, etwa vom User Task direkt zum End Event.
-   `next.serviceTaskSendWelcomeMail()` kompiliert nicht mehr, obwohl sich keine ID geändert hat.
+   `next.sendTaskSendWelcomeMail()` kompiliert nicht mehr, obwohl sich keine ID geändert hat.
 
 ## Selbstcheck
 

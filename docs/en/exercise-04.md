@@ -50,9 +50,9 @@ separate non-repeatable work from the external effect with its own boundary.
 |---|---|---|
 | `asyncBefore` | `startEvent_submitRegistration` | The correlation only creates the instance and returns |
 | `asyncAfter` | `userTask_confirmMembership` | The completion commits immediately instead of rolling back with an error in the next task |
-| `asyncBefore` | `serviceTask_sendConfirmationMail` | The reservation commits first, a mail failure only retries the send |
-| `asyncBefore` | `serviceTask_sendRejectionMail` | otherwise sits in the same transaction as `claimMembership` |
-| `asyncBefore` | `serviceTask_sendWelcomeMail` | external effect, like all mail tasks |
+| `asyncBefore` | `sendTask_sendConfirmationMail` | The reservation commits first, a mail failure only retries the send |
+| `asyncBefore` | `sendTask_sendRejectionMail` | otherwise sits in the same transaction as `claimMembership` |
+| `asyncBefore` | `sendTask_sendWelcomeMail` | external effect, like all mail tasks |
 
 `claimMembership` gets no marker: it commits together with the **token**, the imagined game piece
 that marks the current state of an instance in the model.
@@ -242,7 +242,7 @@ actually stood. The coverage report shows the model fully green.
 
 ## Hints
 
-**Idempotency:** A retry may re-execute a Service Task. If an action may happen only once
+**Idempotency:** A retry may re-execute a Service or Send Task. If an action may happen only once
 (reservation, payment), it must commit before the boundary or be idempotent.
 
 **Coverage as a quality gate (optional):** A static nested `@TestConfiguration` with a

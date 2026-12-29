@@ -6,24 +6,24 @@
       <bpmn:messageEventDefinition id="MessageEventDefinition_submitRegistration" messageRef="Message_MembershipRequested" />
     </bpmn:startEvent>
     <bpmn:sequenceFlow id="flow_submitRegistrationToClaimMembership" sourceRef="startEvent_submitRegistration" targetRef="serviceTask_claimMembership" />
-    <bpmn:sequenceFlow id="flow_confirmMembershipToSendWelcomeMail" sourceRef="userTask_confirmMembership" targetRef="serviceTask_sendWelcomeMail" />
+    <bpmn:sequenceFlow id="flow_confirmMembershipToSendWelcomeMail" sourceRef="userTask_confirmMembership" targetRef="sendTask_sendWelcomeMail" />
     <bpmn:userTask id="userTask_confirmMembership" name="Confirm membership" camunda:asyncAfter="true">
       <bpmn:incoming>flow_sendConfirmationMailToConfirmMembership</bpmn:incoming>
       <bpmn:outgoing>flow_confirmMembershipToSendWelcomeMail</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:serviceTask id="serviceTask_sendWelcomeMail" name="Send Welcome Mail" camunda:asyncBefore="true" camunda:delegateExpression="#{sendWelcomeMailDelegate}">
+    <bpmn:sendTask id="sendTask_sendWelcomeMail" name="Send Welcome Mail" camunda:asyncBefore="true" camunda:delegateExpression="#{sendWelcomeMailDelegate}">
       <bpmn:incoming>flow_confirmMembershipToSendWelcomeMail</bpmn:incoming>
       <bpmn:outgoing>flow_sendWelcomeMailToMembershipConfirmed</bpmn:outgoing>
-    </bpmn:serviceTask>
+    </bpmn:sendTask>
     <bpmn:endEvent id="endEvent_membershipConfirmed" name="Membership confirmed">
       <bpmn:incoming>flow_sendWelcomeMailToMembershipConfirmed</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="flow_sendWelcomeMailToMembershipConfirmed" sourceRef="serviceTask_sendWelcomeMail" targetRef="endEvent_membershipConfirmed" />
-    <bpmn:sequenceFlow id="flow_sendConfirmationMailToConfirmMembership" sourceRef="serviceTask_sendConfirmationMail" targetRef="userTask_confirmMembership" />
-    <bpmn:serviceTask id="serviceTask_sendConfirmationMail" name="Send confirmation mail" camunda:asyncBefore="true" camunda:delegateExpression="#{sendConfirmationMailDelegate}">
+    <bpmn:sequenceFlow id="flow_sendWelcomeMailToMembershipConfirmed" sourceRef="sendTask_sendWelcomeMail" targetRef="endEvent_membershipConfirmed" />
+    <bpmn:sequenceFlow id="flow_sendConfirmationMailToConfirmMembership" sourceRef="sendTask_sendConfirmationMail" targetRef="userTask_confirmMembership" />
+    <bpmn:sendTask id="sendTask_sendConfirmationMail" name="Send confirmation mail" camunda:asyncBefore="true" camunda:delegateExpression="#{sendConfirmationMailDelegate}">
       <bpmn:incoming>flow_hasEmptySpotsToSendConfirmationMail</bpmn:incoming>
       <bpmn:outgoing>flow_sendConfirmationMailToConfirmMembership</bpmn:outgoing>
-    </bpmn:serviceTask>
+    </bpmn:sendTask>
     <bpmn:sequenceFlow id="flow_claimMembershipToHasEmptySpots" sourceRef="serviceTask_claimMembership" targetRef="gateway_hasEmptySpots" />
     <bpmn:serviceTask id="serviceTask_claimMembership" name="Claim membership" camunda:delegateExpression="#{claimMembershipDelegate}">
       <bpmn:incoming>flow_submitRegistrationToClaimMembership</bpmn:incoming>
@@ -34,18 +34,18 @@
       <bpmn:outgoing>flow_hasEmptySpotsToSendConfirmationMail</bpmn:outgoing>
       <bpmn:outgoing>flow_hasEmptySpotsToSendRejectionMail</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:sequenceFlow id="flow_hasEmptySpotsToSendConfirmationMail" name="Yes" sourceRef="gateway_hasEmptySpots" targetRef="serviceTask_sendConfirmationMail" />
-    <bpmn:serviceTask id="serviceTask_sendRejectionMail" name="Send rejection mail" camunda:asyncBefore="true" camunda:delegateExpression="#{sendRejectionMailDelegate}">
+    <bpmn:sequenceFlow id="flow_hasEmptySpotsToSendConfirmationMail" name="Yes" sourceRef="gateway_hasEmptySpots" targetRef="sendTask_sendConfirmationMail" />
+    <bpmn:sendTask id="sendTask_sendRejectionMail" name="Send rejection mail" camunda:asyncBefore="true" camunda:delegateExpression="#{sendRejectionMailDelegate}">
       <bpmn:incoming>flow_hasEmptySpotsToSendRejectionMail</bpmn:incoming>
       <bpmn:outgoing>flow_sendRejectionMailToMembershipRejected</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:sequenceFlow id="flow_hasEmptySpotsToSendRejectionMail" name="No" sourceRef="gateway_hasEmptySpots" targetRef="serviceTask_sendRejectionMail">
+    </bpmn:sendTask>
+    <bpmn:sequenceFlow id="flow_hasEmptySpotsToSendRejectionMail" name="No" sourceRef="gateway_hasEmptySpots" targetRef="sendTask_sendRejectionMail">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!hasEmptySpots}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:endEvent id="endEvent_membershipRejected" name="Membership rejected">
       <bpmn:incoming>flow_sendRejectionMailToMembershipRejected</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="flow_sendRejectionMailToMembershipRejected" sourceRef="serviceTask_sendRejectionMail" targetRef="endEvent_membershipRejected" />
+    <bpmn:sequenceFlow id="flow_sendRejectionMailToMembershipRejected" sourceRef="sendTask_sendRejectionMail" targetRef="endEvent_membershipRejected" />
   </bpmn:process>
   <bpmn:message id="Message_MembershipRequested" name="Message_MembershipRequested" />
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
@@ -54,7 +54,7 @@
         <dc:Bounds x="410" y="137" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0h80alm_di" bpmnElement="serviceTask_sendWelcomeMail">
+      <bpmndi:BPMNShape id="Activity_0h80alm_di" bpmnElement="sendTask_sendWelcomeMail">
         <dc:Bounds x="540" y="137" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0hfeh3b_di" bpmnElement="endEvent_membershipConfirmed">
@@ -63,7 +63,7 @@
           <dc:Bounds x="680" y="202" width="61" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_16u7iio_di" bpmnElement="serviceTask_sendConfirmationMail">
+      <bpmndi:BPMNShape id="Activity_16u7iio_di" bpmnElement="sendTask_sendConfirmationMail">
         <dc:Bounds x="270" y="137" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_10gxj71_di" bpmnElement="gateway_hasEmptySpots" isMarkerVisible="true">
@@ -81,7 +81,7 @@
           <dc:Bounds x="-109" y="202" width="80" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0fjo8eh_di" bpmnElement="serviceTask_sendRejectionMail">
+      <bpmndi:BPMNShape id="Activity_0fjo8eh_di" bpmnElement="sendTask_sendRejectionMail">
         <dc:Bounds x="270" y="260" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
@@ -115,7 +115,7 @@
         <di:waypoint x="195" y="177" />
         <di:waypoint x="270" y="177" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="224" y="159" width="18" height="14" />
+          <dc:Bounds x="203" y="159" width="33" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="flow_hasEmptySpotsToSendRejectionMail_di" bpmnElement="flow_hasEmptySpotsToSendRejectionMail">
@@ -123,7 +123,7 @@
         <di:waypoint x="170" y="300" />
         <di:waypoint x="270" y="300" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="178" y="248" width="15" height="14" />
+          <dc:Bounds x="178" y="282" width="26" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="flow_sendRejectionMailToMembershipRejected_di" bpmnElement="flow_sendRejectionMailToMembershipRejected">

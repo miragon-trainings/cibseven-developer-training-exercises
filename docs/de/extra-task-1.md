@@ -7,7 +7,7 @@
 
 ## Darum geht es
 
-Jeder Service Task hängt an einem `JavaDelegate` mit `DelegateExecution`, der Prozess-Adapter ruft
+Jeder Service und Send Task hängt an einem `JavaDelegate` mit `DelegateExecution`, der Prozess-Adapter ruft
 `RuntimeService` und `TaskService` direkt auf. Ein Wechsel auf Camunda 8 oder Operaton hieße, jede
 dieser Stellen anzufassen. Die [**Process-Engine-API**](https://github.com/bpm-crafters/process-engine-api)
 von bpm-crafters abstrahiert die Engine, so wie JPA die Datenbank abstrahiert. Ein Engine-Wechsel
@@ -21,7 +21,7 @@ unangetastet, du änderst nur die Adapter-Schicht.
 
 Nach dieser Aufgabe kannst du
 
-- Service Tasks über das Worker-Pattern (`@ProcessEngineWorker`) statt über `DelegateExpression` anbinden,
+- Service und Send Tasks über das Worker-Pattern (`@ProcessEngineWorker`) statt über `DelegateExpression` anbinden,
 - Prozesse engine-neutral starten, Nachrichten korrelieren und User Tasks abschließen,
 - begründen, warum External Tasks die `asyncBefore`-Marker überflüssig machen,
 - dieselbe API einmal embedded und einmal remote gegen `/engine-rest` betreiben,
@@ -29,7 +29,7 @@ Nach dieser Aufgabe kannst du
 
 ## Ziel-Modell
 
-Das Modell ändert sich fachlich nicht, nur die technische Anbindung der Service Tasks.
+Das Modell ändert sich fachlich nicht, nur die technische Anbindung der Service und Send Tasks.
 
 Hauptprozess:
 
@@ -56,16 +56,16 @@ Ergänze in der `pom.xml` des Moduls:
 
 Der CIB-Seven-Embedded-Adapter ist die Abhängigkeit, die du beim Engine-Wechsel tauschen würdest.
 
-### 2. Service Tasks auf External Tasks umstellen
+### 2. Service und Send Tasks auf External Tasks umstellen
 
-Stelle im Modeler bei allen sieben Service Tasks **Implementation** auf **External**, setze das
+Stelle im Modeler bei allen drei Service Tasks und vier Send Tasks **Implementation** auf **External**, setze das
 Topic und lege unter **Input/Output** ein Input-Mapping für `membershipId` an: `claimMembership`,
 `sendConfirmationMail`, `sendWelcomeMail`, `sendRejectionMail`, `reSendConfirmationMail`,
 `revokeClaim` (auch als Kompensations-Handler) und `notifyCommunity`. Im XML entsteht zum Beispiel:
 
 ```xml
-<bpmn:serviceTask id="serviceTask_sendConfirmationMail" name="Send confirmation mail"
-                  camunda:type="external" camunda:topic="sendConfirmationMail">
+<bpmn:sendTask id="sendTask_sendConfirmationMail" name="Send confirmation mail"
+               camunda:type="external" camunda:topic="sendConfirmationMail">
   <bpmn:extensionElements>
     <camunda:inputOutput>
       <camunda:inputParameter name="membershipId">${membershipId}</camunda:inputParameter>
@@ -87,7 +87,7 @@ public class SendConfirmationMailWorker {
         this.useCase = useCase;
     }
 
-    @ProcessEngineWorker(topic = ServiceTasks.SEND_CONFIRMATION_MAIL)
+    @ProcessEngineWorker(topic = "sendConfirmationMail")
     public void sendConfirmationMail(@Variable(name = "membershipId") String membershipId) {
         useCase.sendConfirmationMail(new MembershipId(UUID.fromString(membershipId)));
     }
@@ -257,11 +257,13 @@ Logistik-Service.
 
 ## Randbedingungen
 
-- Die `asyncBefore`-Marker an den Service Tasks entfallen. Ein External Task ist ein Wait State: Die
+- Die `asyncBefore`-Marker an den Service und Send Tasks entfallen. Ein External Task ist ein Wait State: Die
   Engine committet beim Anlegen und wartet, bis ein Worker ihn abschließt.
 - Die Topic-Konstanten (`ServiceTasks.*`) stammen aus der generierten Process-API aus
-  [Aufgabe 4 · Add-on](exercise-04-addon.md).
-- Service Tasks und User Tasks werden per Polling etwa alle 5 Sekunden zugestellt. Ein `confirm`
+  [Aufgabe 4 · Add-on](exercise-04-addon.md). `bpmn-to-code` erzeugt sie nur für Service Tasks, bei
+  den vier Send Tasks steht das Topic deshalb als String im Worker. Es muss genau dem Topic im
+  Modell entsprechen.
+- Service Tasks, Send Tasks und User Tasks werden per Polling etwa alle 5 Sekunden zugestellt. Ein `confirm`
   direkt nach der Registrierung kann deshalb noch keinen Task finden.
 - Das Auto-Deployment der Worker-Library (`dev.bpm-crafters.process-api.worker.deployment`) läuft im
   Lifecycle der Process-Engine-API, sobald der Adapter bereit ist. Deshalb greift es auch mit dem
@@ -291,7 +293,7 @@ Prozess über die `StartProcessApi`.
 
 ## Selbstcheck
 
-- [ ] Alle sieben Service Tasks sind `camunda:type="external"` mit Topic
+- [ ] Alle drei Service Tasks und vier Send Tasks sind `camunda:type="external"` mit Topic
 - [ ] Es gibt keine `JavaDelegate`-Klassen mehr, nur noch `@ProcessEngineWorker`-Worker
 - [ ] Der Outbound-Adapter nutzt `StartProcessApi`, `CorrelationApi` und `UserTaskCompletionApi`
 - [ ] `@EnableProcessApplication` ist entfernt, die `EngineCommandExecutor`-Bean ist gesetzt

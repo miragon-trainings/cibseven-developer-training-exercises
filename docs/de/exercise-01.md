@@ -150,6 +150,6 @@ Der Task sichert deinen Stand unter `services/process-application/.load-solution
 
 ## Nächster Schritt
 
-In Aufgabe 2 werden die Platzhalter zu einem echten User Task und einem Service Task.
+In Aufgabe 2 werden die Platzhalter zu einem echten User Task und einem Send Task.
 
 ➡️ [Weiter zu Aufgabe 2](exercise-02.md)

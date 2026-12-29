@@ -15,6 +15,7 @@ import io.miragon.bpmn.runtime.ElementId;
 import io.miragon.bpmn.runtime.Event;
 import io.miragon.bpmn.runtime.FlowNode;
 import io.miragon.bpmn.runtime.FlowScope;
+import io.miragon.bpmn.runtime.GeneratedByBpmnToCode;
 import io.miragon.bpmn.runtime.HasJobType;
 import io.miragon.bpmn.runtime.HasMessage;
 import io.miragon.bpmn.runtime.HasSuccessors;
@@ -31,6 +32,7 @@ import io.miragon.bpmn.runtime.VariableDefinitions;
 import io.miragon.bpmn.runtime.VariableName;
 import java.util.List;
 
+@GeneratedByBpmnToCode
 public final class MembershipProcessApi {
   public static final ProcessId PROCESS_ID = new ProcessId("membership");
 
@@ -102,6 +104,22 @@ public final class MembershipProcessApi {
       return GatewayNotifyJoin.INSTANCE;
     }
 
+    public static SendTaskReSendConfirmationMail sendTaskReSendConfirmationMail() {
+      return SendTaskReSendConfirmationMail.INSTANCE;
+    }
+
+    public static SendTaskSendConfirmationMail sendTaskSendConfirmationMail() {
+      return SendTaskSendConfirmationMail.INSTANCE;
+    }
+
+    public static SendTaskSendRejectionMail sendTaskSendRejectionMail() {
+      return SendTaskSendRejectionMail.INSTANCE;
+    }
+
+    public static SendTaskSendWelcomeMail sendTaskSendWelcomeMail() {
+      return SendTaskSendWelcomeMail.INSTANCE;
+    }
+
     public static ServiceTaskClaimMembership serviceTaskClaimMembership() {
       return ServiceTaskClaimMembership.INSTANCE;
     }
@@ -110,24 +128,8 @@ public final class MembershipProcessApi {
       return ServiceTaskNotifyCommunity.INSTANCE;
     }
 
-    public static ServiceTaskReSendConfirmationMail serviceTaskReSendConfirmationMail() {
-      return ServiceTaskReSendConfirmationMail.INSTANCE;
-    }
-
     public static ServiceTaskRevokeClaim serviceTaskRevokeClaim() {
       return ServiceTaskRevokeClaim.INSTANCE;
-    }
-
-    public static ServiceTaskSendConfirmationMail serviceTaskSendConfirmationMail() {
-      return ServiceTaskSendConfirmationMail.INSTANCE;
-    }
-
-    public static ServiceTaskSendRejectionMail serviceTaskSendRejectionMail() {
-      return ServiceTaskSendRejectionMail.INSTANCE;
-    }
-
-    public static ServiceTaskSendWelcomeMail serviceTaskSendWelcomeMail() {
-      return ServiceTaskSendWelcomeMail.INSTANCE;
     }
 
     public static StartEventConfirmationRequired startEventConfirmationRequired() {
@@ -162,13 +164,13 @@ public final class MembershipProcessApi {
           GatewayHasEmptySpots.INSTANCE,
           GatewayNotifyFork.INSTANCE,
           GatewayNotifyJoin.INSTANCE,
+          SendTaskReSendConfirmationMail.INSTANCE,
+          SendTaskSendConfirmationMail.INSTANCE,
+          SendTaskSendRejectionMail.INSTANCE,
+          SendTaskSendWelcomeMail.INSTANCE,
           ServiceTaskClaimMembership.INSTANCE,
           ServiceTaskNotifyCommunity.INSTANCE,
-          ServiceTaskReSendConfirmationMail.INSTANCE,
           ServiceTaskRevokeClaim.INSTANCE,
-          ServiceTaskSendConfirmationMail.INSTANCE,
-          ServiceTaskSendRejectionMail.INSTANCE,
-          ServiceTaskSendWelcomeMail.INSTANCE,
           StartEventConfirmationRequired.INSTANCE,
           StartEventSubmitRegistration.INSTANCE,
           SubProcessConfirmMembership.INSTANCE,
@@ -464,8 +466,8 @@ public final class MembershipProcessApi {
       }
 
       public static final class Next {
-        public SequenceFlows<ServiceTaskReSendConfirmationMail> serviceTaskReSendConfirmationMail() {
-          return SequenceFlows.single(new ElementId("flow_resendEveryDayToReSendConfirmationMail"), ServiceTaskReSendConfirmationMail.INSTANCE);
+        public SequenceFlows<SendTaskReSendConfirmationMail> sendTaskReSendConfirmationMail() {
+          return SequenceFlows.single(new ElementId("flow_resendEveryDayToReSendConfirmationMail"), SendTaskReSendConfirmationMail.INSTANCE);
         }
       }
     }
@@ -506,8 +508,8 @@ public final class MembershipProcessApi {
       }
 
       public static final class Next {
-        public SequenceFlows<ServiceTaskSendRejectionMail> serviceTaskSendRejectionMail() {
-          return SequenceFlows.single(new ElementId("flow_hasEmptySpotsToSendRejectionMail"), "No", "${!hasEmptySpots}", false, ServiceTaskSendRejectionMail.INSTANCE);
+        public SequenceFlows<SendTaskSendRejectionMail> sendTaskSendRejectionMail() {
+          return SequenceFlows.single(new ElementId("flow_hasEmptySpotsToSendRejectionMail"), "No", "${!hasEmptySpots}", false, SendTaskSendRejectionMail.INSTANCE);
         }
 
         public SequenceFlows<SubProcessConfirmMembership> subProcessConfirmMembership() {
@@ -531,12 +533,12 @@ public final class MembershipProcessApi {
       }
 
       public static final class Next {
-        public SequenceFlows<ServiceTaskNotifyCommunity> serviceTaskNotifyCommunity() {
-          return SequenceFlows.single(new ElementId("flow_notifyForkToNotifyCommunity"), ServiceTaskNotifyCommunity.INSTANCE);
+        public SequenceFlows<SendTaskSendWelcomeMail> sendTaskSendWelcomeMail() {
+          return SequenceFlows.single(new ElementId("flow_notifyForkToSendWelcomeMail"), SendTaskSendWelcomeMail.INSTANCE);
         }
 
-        public SequenceFlows<ServiceTaskSendWelcomeMail> serviceTaskSendWelcomeMail() {
-          return SequenceFlows.single(new ElementId("flow_notifyForkToSendWelcomeMail"), ServiceTaskSendWelcomeMail.INSTANCE);
+        public SequenceFlows<ServiceTaskNotifyCommunity> serviceTaskNotifyCommunity() {
+          return SequenceFlows.single(new ElementId("flow_notifyForkToNotifyCommunity"), ServiceTaskNotifyCommunity.INSTANCE);
         }
       }
     }
@@ -558,6 +560,166 @@ public final class MembershipProcessApi {
       public static final class Next {
         public SequenceFlows<EndEventMembershipActivated> endEventMembershipActivated() {
           return SequenceFlows.single(new ElementId("flow_notifyJoinToMembershipActivated"), EndEventMembershipActivated.INSTANCE);
+        }
+      }
+    }
+
+    public static final class SendTaskReSendConfirmationMail extends AbstractFlowNode implements HasSuccessors<SendTaskReSendConfirmationMail.Next>, HasVariables {
+      public static final String ELEMENT_ID = "sendTask_reSendConfirmationMail";
+
+      public static final SendTaskReSendConfirmationMail INSTANCE = new SendTaskReSendConfirmationMail();
+
+      private static final Variables VARIABLES = new Variables();
+
+      private SendTaskReSendConfirmationMail() {
+        super(new ElementId(ELEMENT_ID), BpmnElementType.SEND_TASK, "Re-Send confirmation mail");
+      }
+
+      @Override
+      public Variables getVariables() {
+        return VARIABLES;
+      }
+
+      @Override
+      public Next getNext() {
+        return new Next();
+      }
+
+      public static final class Variables extends VariableDefinitions {
+        public static final VariableName.Input MEMBERSHIP_ID = new VariableName.Input(ProcessVariables.MEMBERSHIP_ID);
+
+        private Variables() {
+        }
+
+        @Override
+        public List<VariableName> getAll() {
+          return List.of(MEMBERSHIP_ID);
+        }
+      }
+
+      public static final class Next {
+        public SequenceFlows<EndEventMailSentAgain> endEventMailSentAgain() {
+          return SequenceFlows.single(new ElementId("flow_reSendConfirmationMailToMailSentAgain"), EndEventMailSentAgain.INSTANCE);
+        }
+      }
+    }
+
+    public static final class SendTaskSendConfirmationMail extends AbstractFlowNode implements HasSuccessors<SendTaskSendConfirmationMail.Next>, HasVariables {
+      public static final String ELEMENT_ID = "sendTask_sendConfirmationMail";
+
+      public static final SendTaskSendConfirmationMail INSTANCE = new SendTaskSendConfirmationMail();
+
+      private static final Variables VARIABLES = new Variables();
+
+      private SendTaskSendConfirmationMail() {
+        super(new ElementId(ELEMENT_ID), BpmnElementType.SEND_TASK, "Send confirmation mail");
+      }
+
+      @Override
+      public Variables getVariables() {
+        return VARIABLES;
+      }
+
+      @Override
+      public Next getNext() {
+        return new Next();
+      }
+
+      public static final class Variables extends VariableDefinitions {
+        public static final VariableName.Input MEMBERSHIP_ID = new VariableName.Input(ProcessVariables.MEMBERSHIP_ID);
+
+        private Variables() {
+        }
+
+        @Override
+        public List<VariableName> getAll() {
+          return List.of(MEMBERSHIP_ID);
+        }
+      }
+
+      public static final class Next {
+        public SequenceFlows<UserTaskConfirmMembership> userTaskConfirmMembership() {
+          return SequenceFlows.single(new ElementId("flow_sendConfirmationMailToConfirmMembership"), UserTaskConfirmMembership.INSTANCE);
+        }
+      }
+    }
+
+    public static final class SendTaskSendRejectionMail extends AbstractFlowNode implements HasSuccessors<SendTaskSendRejectionMail.Next>, HasVariables {
+      public static final String ELEMENT_ID = "sendTask_sendRejectionMail";
+
+      public static final SendTaskSendRejectionMail INSTANCE = new SendTaskSendRejectionMail();
+
+      private static final Variables VARIABLES = new Variables();
+
+      private SendTaskSendRejectionMail() {
+        super(new ElementId(ELEMENT_ID), BpmnElementType.SEND_TASK, "Send rejection mail");
+      }
+
+      @Override
+      public Variables getVariables() {
+        return VARIABLES;
+      }
+
+      @Override
+      public Next getNext() {
+        return new Next();
+      }
+
+      public static final class Variables extends VariableDefinitions {
+        public static final VariableName.Input MEMBERSHIP_ID = new VariableName.Input(ProcessVariables.MEMBERSHIP_ID);
+
+        private Variables() {
+        }
+
+        @Override
+        public List<VariableName> getAll() {
+          return List.of(MEMBERSHIP_ID);
+        }
+      }
+
+      public static final class Next {
+        public SequenceFlows<EndEventMembershipRejected> endEventMembershipRejected() {
+          return SequenceFlows.single(new ElementId("flow_sendRejectionMailToMembershipRejected"), EndEventMembershipRejected.INSTANCE);
+        }
+      }
+    }
+
+    public static final class SendTaskSendWelcomeMail extends AbstractFlowNode implements HasSuccessors<SendTaskSendWelcomeMail.Next>, HasVariables {
+      public static final String ELEMENT_ID = "sendTask_sendWelcomeMail";
+
+      public static final SendTaskSendWelcomeMail INSTANCE = new SendTaskSendWelcomeMail();
+
+      private static final Variables VARIABLES = new Variables();
+
+      private SendTaskSendWelcomeMail() {
+        super(new ElementId(ELEMENT_ID), BpmnElementType.SEND_TASK, "Send Welcome Mail");
+      }
+
+      @Override
+      public Variables getVariables() {
+        return VARIABLES;
+      }
+
+      @Override
+      public Next getNext() {
+        return new Next();
+      }
+
+      public static final class Variables extends VariableDefinitions {
+        public static final VariableName.Input MEMBERSHIP_ID = new VariableName.Input(ProcessVariables.MEMBERSHIP_ID);
+
+        private Variables() {
+        }
+
+        @Override
+        public List<VariableName> getAll() {
+          return List.of(MEMBERSHIP_ID);
+        }
+      }
+
+      public static final class Next {
+        public SequenceFlows<GatewayNotifyJoin> gatewayNotifyJoin() {
+          return SequenceFlows.single(new ElementId("flow_sendWelcomeMailToNotifyJoin"), GatewayNotifyJoin.INSTANCE);
         }
       }
     }
@@ -637,51 +799,6 @@ public final class MembershipProcessApi {
       }
     }
 
-    public static final class ServiceTaskReSendConfirmationMail extends AbstractFlowNode implements HasSuccessors<ServiceTaskReSendConfirmationMail.Next>, HasJobType, HasVariables {
-      public static final String ELEMENT_ID = "serviceTask_reSendConfirmationMail";
-
-      public static final ServiceTaskReSendConfirmationMail INSTANCE = new ServiceTaskReSendConfirmationMail();
-
-      private static final Variables VARIABLES = new Variables();
-
-      private ServiceTaskReSendConfirmationMail() {
-        super(new ElementId(ELEMENT_ID), BpmnElementType.SERVICE_TASK, "Re-Send confirmation mail");
-      }
-
-      @Override
-      public String getJobType() {
-        return ServiceTasks.RE_SEND_CONFIRMATION_MAIL;
-      }
-
-      @Override
-      public Variables getVariables() {
-        return VARIABLES;
-      }
-
-      @Override
-      public Next getNext() {
-        return new Next();
-      }
-
-      public static final class Variables extends VariableDefinitions {
-        public static final VariableName.Input MEMBERSHIP_ID = new VariableName.Input(ProcessVariables.MEMBERSHIP_ID);
-
-        private Variables() {
-        }
-
-        @Override
-        public List<VariableName> getAll() {
-          return List.of(MEMBERSHIP_ID);
-        }
-      }
-
-      public static final class Next {
-        public SequenceFlows<EndEventMailSentAgain> endEventMailSentAgain() {
-          return SequenceFlows.single(new ElementId("flow_reSendConfirmationMailToMailSentAgain"), EndEventMailSentAgain.INSTANCE);
-        }
-      }
-    }
-
     public static final class ServiceTaskRevokeClaim extends AbstractFlowNode implements HasJobType, HasVariables {
       public static final String ELEMENT_ID = "serviceTask_revokeClaim";
 
@@ -716,141 +833,6 @@ public final class MembershipProcessApi {
       }
     }
 
-    public static final class ServiceTaskSendConfirmationMail extends AbstractFlowNode implements HasSuccessors<ServiceTaskSendConfirmationMail.Next>, HasJobType, HasVariables {
-      public static final String ELEMENT_ID = "serviceTask_sendConfirmationMail";
-
-      public static final ServiceTaskSendConfirmationMail INSTANCE = new ServiceTaskSendConfirmationMail();
-
-      private static final Variables VARIABLES = new Variables();
-
-      private ServiceTaskSendConfirmationMail() {
-        super(new ElementId(ELEMENT_ID), BpmnElementType.SERVICE_TASK, "Send confirmation mail");
-      }
-
-      @Override
-      public String getJobType() {
-        return ServiceTasks.SEND_CONFIRMATION_MAIL;
-      }
-
-      @Override
-      public Variables getVariables() {
-        return VARIABLES;
-      }
-
-      @Override
-      public Next getNext() {
-        return new Next();
-      }
-
-      public static final class Variables extends VariableDefinitions {
-        public static final VariableName.Input MEMBERSHIP_ID = new VariableName.Input(ProcessVariables.MEMBERSHIP_ID);
-
-        private Variables() {
-        }
-
-        @Override
-        public List<VariableName> getAll() {
-          return List.of(MEMBERSHIP_ID);
-        }
-      }
-
-      public static final class Next {
-        public SequenceFlows<UserTaskConfirmMembership> userTaskConfirmMembership() {
-          return SequenceFlows.single(new ElementId("flow_sendConfirmationMailToConfirmMembership"), UserTaskConfirmMembership.INSTANCE);
-        }
-      }
-    }
-
-    public static final class ServiceTaskSendRejectionMail extends AbstractFlowNode implements HasSuccessors<ServiceTaskSendRejectionMail.Next>, HasJobType, HasVariables {
-      public static final String ELEMENT_ID = "serviceTask_sendRejectionMail";
-
-      public static final ServiceTaskSendRejectionMail INSTANCE = new ServiceTaskSendRejectionMail();
-
-      private static final Variables VARIABLES = new Variables();
-
-      private ServiceTaskSendRejectionMail() {
-        super(new ElementId(ELEMENT_ID), BpmnElementType.SERVICE_TASK, "Send rejection mail");
-      }
-
-      @Override
-      public String getJobType() {
-        return ServiceTasks.SEND_REJECTION_MAIL;
-      }
-
-      @Override
-      public Variables getVariables() {
-        return VARIABLES;
-      }
-
-      @Override
-      public Next getNext() {
-        return new Next();
-      }
-
-      public static final class Variables extends VariableDefinitions {
-        public static final VariableName.Input MEMBERSHIP_ID = new VariableName.Input(ProcessVariables.MEMBERSHIP_ID);
-
-        private Variables() {
-        }
-
-        @Override
-        public List<VariableName> getAll() {
-          return List.of(MEMBERSHIP_ID);
-        }
-      }
-
-      public static final class Next {
-        public SequenceFlows<EndEventMembershipRejected> endEventMembershipRejected() {
-          return SequenceFlows.single(new ElementId("flow_sendRejectionMailToMembershipRejected"), EndEventMembershipRejected.INSTANCE);
-        }
-      }
-    }
-
-    public static final class ServiceTaskSendWelcomeMail extends AbstractFlowNode implements HasSuccessors<ServiceTaskSendWelcomeMail.Next>, HasJobType, HasVariables {
-      public static final String ELEMENT_ID = "serviceTask_sendWelcomeMail";
-
-      public static final ServiceTaskSendWelcomeMail INSTANCE = new ServiceTaskSendWelcomeMail();
-
-      private static final Variables VARIABLES = new Variables();
-
-      private ServiceTaskSendWelcomeMail() {
-        super(new ElementId(ELEMENT_ID), BpmnElementType.SERVICE_TASK, "Send Welcome Mail");
-      }
-
-      @Override
-      public String getJobType() {
-        return ServiceTasks.SEND_WELCOME_MAIL;
-      }
-
-      @Override
-      public Variables getVariables() {
-        return VARIABLES;
-      }
-
-      @Override
-      public Next getNext() {
-        return new Next();
-      }
-
-      public static final class Variables extends VariableDefinitions {
-        public static final VariableName.Input MEMBERSHIP_ID = new VariableName.Input(ProcessVariables.MEMBERSHIP_ID);
-
-        private Variables() {
-        }
-
-        @Override
-        public List<VariableName> getAll() {
-          return List.of(MEMBERSHIP_ID);
-        }
-      }
-
-      public static final class Next {
-        public SequenceFlows<GatewayNotifyJoin> gatewayNotifyJoin() {
-          return SequenceFlows.single(new ElementId("flow_sendWelcomeMailToNotifyJoin"), GatewayNotifyJoin.INSTANCE);
-        }
-      }
-    }
-
     public static final class StartEventConfirmationRequired extends AbstractFlowNode implements HasSuccessors<StartEventConfirmationRequired.Next>, Event {
       public static final String ELEMENT_ID = "startEvent_confirmationRequired";
 
@@ -871,8 +853,8 @@ public final class MembershipProcessApi {
       }
 
       public static final class Next {
-        public SequenceFlows<ServiceTaskSendConfirmationMail> serviceTaskSendConfirmationMail() {
-          return SequenceFlows.single(new ElementId("flow_confirmationRequiredToSendConfirmationMail"), ServiceTaskSendConfirmationMail.INSTANCE);
+        public SequenceFlows<SendTaskSendConfirmationMail> sendTaskSendConfirmationMail() {
+          return SequenceFlows.single(new ElementId("flow_confirmationRequiredToSendConfirmationMail"), SendTaskSendConfirmationMail.INSTANCE);
         }
       }
     }

@@ -47,7 +47,7 @@ http://localhost:8080/h2-console  (JDBC URL jdbc:h2:file:~/.cibseven-training/ex
 |---|---|---|
 | [0](../../docs/en/exercise-00.md) | Model the membership flow | Model the core Inner Circle membership flow purely at the business level, using only the shapes from Chapter 1 — the starting point for the whole training |
 | [1](../../docs/en/exercise-01.md) | Get the engine running | Run the given start-form / Manual-Task model end-to-end, get to know the Cockpit and the engine's `act_*` tables |
-| [2](../../docs/en/exercise-02.md) | User Task and Service Task | Turn "Confirm" into a User Task with a self-made Generated Form and "Send welcome mail" into a Service Task with a JavaDelegate (started from the Cockpit) |
+| [2](../../docs/en/exercise-02.md) | User Task and Send Task | Turn "Confirm" into a User Task with a self-made Generated Form and "Send welcome mail" into a Send Task with a JavaDelegate (started from the Cockpit) |
 | [3](../../docs/en/exercise-03.md) | The application takes over | Message start event, business key, REST endpoints for register + confirm, correlation, persistence, capacity check with an exclusive gateway |
 | [4](../../docs/en/exercise-04.md) | Secure the process with tests | Transaction boundaries, process unit test with an in-memory engine and mocked use cases, without a running application, coverage report |
 | [4 · Add-on](../../docs/en/exercise-04-addon.md) | From strings to type-safe constants | Element IDs as generated constants instead of hand-typed strings, compile-safe path navigation with `PathWalk` |

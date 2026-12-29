@@ -124,7 +124,7 @@ Englische Fachbegriffe bleiben englisch, wenn sie im Werkzeug so heißen. Sie we
 
 | Verwenden | Nicht verwenden |
 |---|---|
-| Service Task, User Task, Start Event, End Event, Boundary Event, Gateway, Call Activity | Serviceaufgabe, Benutzeraufgabe, Grenzereignis |
+| Service Task, Send Task, User Task, Start Event, End Event, Boundary Event, Gateway, Call Activity | Serviceaufgabe, Benutzeraufgabe, Grenzereignis |
 | Prozessinstanz, Prozessvariable, Prozessmodell, Prozessdefinition | Process Instance, Process Variable |
 | Wait State, Job Executor, External Task, Worker | Wartezustand, Auftragsausführer |
 | Transaktionsgrenze, Kompensation, Korrelation | Transaction Boundary, Compensation |
@@ -161,7 +161,7 @@ das Bild – nie das Bild allein.
 Weitere Festlegungen:
 
 - **Prozess-Key** (nicht „Prozess-ID"), wenn die Engine gemeint ist (`membership`).
-- **Element-ID**, wenn eine BPMN-ID gemeint ist (`serviceTask_sendWelcomeMail`).
+- **Element-ID**, wenn eine BPMN-ID gemeint ist (`sendTask_sendWelcomeMail`).
 - **Delegate** (männlich, „der Delegate"), **das Modell**, **die Instanz**.
 - Erste Nennung eines Begriffs, der nicht vorausgesetzt werden kann, bekommt einen
   Halbsatz Erklärung – danach nie wieder.
@@ -211,7 +211,7 @@ Weitere Festlegungen:
   Start-Message-Name `Message_MembershipRequested`.
 - **Personen in Beispielen:** alphabetisch fortlaufend (Alice, Bob, Carol, Dave, Eve,
   Grace, Hanna, Jane) – jede Aufgabe nimmt die nächsten Namen.
-- **Element-ID-Konvention:** `startEvent_`, `endEvent_`, `userTask_`, `serviceTask_`,
+- **Element-ID-Konvention:** `startEvent_`, `endEvent_`, `userTask_`, `sendTask_`, `serviceTask_`,
   `gateway_`, `subProcess_`, `boundaryEvent_`, `callActivity_`, `businessRuleTask_`.
   Timer- und Message-Boundaries im Bestandsmodell heißen abweichend `timer_` bzw.
   `event_` – das ist gewachsen und bleibt so, damit Doku und Modell übereinstimmen.
@@ -275,7 +275,8 @@ schon eingeführt? Dann nur verwenden. Ist er neu? Dann hier eintragen und erkl�
 
 **Sonderfall Aufgabe 0:** Dort werden nur die BPMN-Grundformen aus Kapitel 1 **rein fachlich**
 angewendet – Start- und End Events, User Task und Service Task, Sequenzfluss, Exclusive und
-Parallel Gateway – samt den Modellierungsregeln aus Kapitel 1. Ihre
+Parallel Gateway – samt den Modellierungsregeln aus Kapitel 1. Neu dazu kommt nur der **Send Task**
+für die Mails, den die Aufgabe selbst erklärt. Ihre
 **technische/Ausführungs-Semantik** (Flow-Bedingungen, Default-Flow, Fork/Join zur Laufzeit)
 wird erst in den unten genannten Aufgaben eingeführt; der fachliche Vorgriff in Aufgabe 0 gilt
 nicht als doppelte Einführung. Eingebetteter Subprozess, Boundary Events und Kompensation kommen
@@ -283,10 +284,10 @@ in Aufgabe 0 bewusst **nicht** vor – sie werden erst in Aufgabe 5 bzw. 6 einge
 
 | Aufgabe | Wird hier eingeführt |
 |---|---|
-| 0 | fachliche Modellierung; Anwendung der BPMN-Grundformen aus Kapitel 1 – Start/End Event, User Task, Service Task, Sequenzfluss, Exclusive/Parallel Gateway (rein fachlich); Modellierungsregeln (Verb + Objekt, Gateway als Frage, Happy Path gerade, Split und Join vom selben Typ) |
+| 0 | fachliche Modellierung; Anwendung der BPMN-Grundformen aus Kapitel 1 – Start/End Event, User Task, Service Task, Sequenzfluss, Exclusive/Parallel Gateway (rein fachlich); **Send Task** (rein fachlich, Abgrenzung zum Service Task); Modellierungsregeln (Verb + Objekt, Gateway als Frage, Happy Path gerade, Split und Join vom selben Typ) |
 | 1 | Engine, Deployment, Cockpit, Tasklist, Prozessdefinition, **Prozessinstanz**, Prozessvariable, **Start-Formular** (Generated Form am Start Event, vorhanden), **Manual Task** (Durchlauf ohne Code), **Embedded-Datenbank** (H2 als Datei), H2-Konsole, `act_*`-Tabellen (`re` / `ru` / `hi`) |
-| 2 | Prozess-Key, Element-ID, `isExecutable`, `historyTimeToLive`, **User Task**, **Wait State**, **Generated Form selbst erstellen** (am User Task), Manual Task → **Service Task**, **JavaDelegate**, **Delegate Expression**, hexagonale Architektur (Delegate → Use Case → Service), Prozessvariable im Delegate lesen |
-| 3 | Message Start Event, Nachricht, **Korrelation** (`createMessageCorrelation` / `correlateStartMessage`), **`RuntimeService`** (Prozessstart aus Java), **Business Key**, **REST-Endpunkt**, **Persistenz** (Repository), Task-Completion per REST (`TaskService`, Confirm-Endpunkt), `membershipId` als Prozessreferenz, Exclusive Gateway (Default-Flow, Flow-Bedingung) |
+| 2 | Prozess-Key, Element-ID, `isExecutable`, `historyTimeToLive`, **User Task**, **Wait State**, **Generated Form selbst erstellen** (am User Task), Manual Task → **Send Task** (Ausführung), **JavaDelegate**, **Delegate Expression**, hexagonale Architektur (Delegate → Use Case → Service), Prozessvariable im Delegate lesen |
+| 3 | Message Start Event, **Service Task** (Ausführung), Nachricht, **Korrelation** (`createMessageCorrelation` / `correlateStartMessage`), **`RuntimeService`** (Prozessstart aus Java), **Business Key**, **REST-Endpunkt**, **Persistenz** (Repository), Task-Completion per REST (`TaskService`, Confirm-Endpunkt), `membershipId` als Prozessreferenz, Exclusive Gateway (Default-Flow, Flow-Bedingung) |
 | 4 | **Transaktionsgrenze**, **asynchrone Continuation** (`asyncBefore` / `asyncAfter`), Commit und Rollback, **Token**, Idempotenz, Prozess-Test, In-Memory-Engine (H2), **Job Executor**, Mock (`@MockitoBean`), Assertion (`BpmnAwareTests`), Process Test Coverage |
 | 4 · Add-on | generierte Process-API, `bpmn-to-code` |
 | 5 | eingebetteter Subprozess, Boundary Event (unterbrechend / nicht unterbrechend), Timer als Duration und als Cycle, Message Boundary Event, Parallel Gateway (Fork / Join) |

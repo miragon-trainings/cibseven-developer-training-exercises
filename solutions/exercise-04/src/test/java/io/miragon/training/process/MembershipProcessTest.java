@@ -84,29 +84,29 @@ class MembershipProcessTest {
 
         // when
         execute(job(FlowNodes.StartEventSubmitRegistration.ELEMENT_ID, instance));
-        execute(job(FlowNodes.ServiceTaskSendConfirmationMail.ELEMENT_ID, instance));
+        execute(job(FlowNodes.SendTaskSendConfirmationMail.ELEMENT_ID, instance));
         String taskId = taskService.createTaskQuery()
                 .processInstanceId(instance.getProcessInstanceId())
                 .singleResult()
                 .getId();
         taskService.complete(taskId);
         execute(job(FlowNodes.UserTaskConfirmMembership.ELEMENT_ID, instance));
-        execute(job(FlowNodes.ServiceTaskSendWelcomeMail.ELEMENT_ID, instance));
+        execute(job(FlowNodes.SendTaskSendWelcomeMail.ELEMENT_ID, instance));
 
         // then
         var happyPath = PathWalk.from(FlowNodes.startEventSubmitRegistration())
                 .then(next -> next.serviceTaskClaimMembership())
                 .then(next -> next.gatewayHasEmptySpots())
-                .then(next -> next.serviceTaskSendConfirmationMail())
+                .then(next -> next.sendTaskSendConfirmationMail())
                 .then(next -> next.userTaskConfirmMembership())
-                .then(next -> next.serviceTaskSendWelcomeMail())
+                .then(next -> next.sendTaskSendWelcomeMail())
                 .end(next -> next.endEventMembershipConfirmed());
 
         assertThat(instance)
                 .isEnded()
                 .hasPassedInOrder(happyPath.getIds())
                 .hasNotPassed(
-                        FlowNodes.ServiceTaskSendRejectionMail.ELEMENT_ID,
+                        FlowNodes.SendTaskSendRejectionMail.ELEMENT_ID,
                         FlowNodes.EndEventMembershipRejected.ELEMENT_ID);
 
         verify(claimMembershipUseCase).claimMembership(id);
@@ -126,22 +126,22 @@ class MembershipProcessTest {
 
         // when
         execute(job(FlowNodes.StartEventSubmitRegistration.ELEMENT_ID, instance));
-        execute(job(FlowNodes.ServiceTaskSendRejectionMail.ELEMENT_ID, instance));
+        execute(job(FlowNodes.SendTaskSendRejectionMail.ELEMENT_ID, instance));
 
         // then
         var rejectionPath = PathWalk.from(FlowNodes.startEventSubmitRegistration())
                 .then(next -> next.serviceTaskClaimMembership())
                 .then(next -> next.gatewayHasEmptySpots())
-                .then(next -> next.serviceTaskSendRejectionMail())
+                .then(next -> next.sendTaskSendRejectionMail())
                 .end(next -> next.endEventMembershipRejected());
 
         assertThat(instance)
                 .isEnded()
                 .hasPassedInOrder(rejectionPath.getIds())
                 .hasNotPassed(
-                        FlowNodes.ServiceTaskSendConfirmationMail.ELEMENT_ID,
+                        FlowNodes.SendTaskSendConfirmationMail.ELEMENT_ID,
                         FlowNodes.UserTaskConfirmMembership.ELEMENT_ID,
-                        FlowNodes.ServiceTaskSendWelcomeMail.ELEMENT_ID,
+                        FlowNodes.SendTaskSendWelcomeMail.ELEMENT_ID,
                         FlowNodes.EndEventMembershipConfirmed.ELEMENT_ID);
 
         verify(sendRejectionMailUseCase).sendRejectionMail(id);

@@ -1,8 +1,8 @@
 # Exercise 3 – The application takes over
 
-> **Prerequisite:** Exercise 2 is complete – User Task and Service Task are working, instances are started in the Cockpit.
+> **Prerequisite:** Exercise 2 is complete – User Task and Send Task are working, instances are started in the Cockpit.
 > **Working directory:** `services/process-application`
-> **New in this exercise:** Message Start Event, correlation, `RuntimeService`, business key, REST endpoint, persistence, confirmation via REST (`TaskService`), Exclusive Gateway with default flow.
+> **New in this exercise:** Message Start Event, Service Task, correlation, `RuntimeService`, business key, REST endpoint, persistence, confirmation via REST (`TaskService`), Exclusive Gateway with default flow.
 > **Duration:** 60–90 min
 
 ## What this is about
@@ -53,12 +53,15 @@ the data comes in via REST, and confirmation happens via REST.
 | Change | Element ID | Name | Configuration |
 |---|---|---|---|
 | Start Event → **Message Start Event** | `startEvent_submitRegistration` | Submit registration form | Message Name `Message_MembershipRequested` |
-| New Service Task | `serviceTask_claimMembership` | Claim membership | `#{claimMembershipDelegate}` |
+| New **Service Task** | `serviceTask_claimMembership` | Claim membership | `#{claimMembershipDelegate}` |
 | New **Exclusive Gateway** | `gateway_hasEmptySpots` | Free seat available? | Default flow: yes path |
-| Yes path: new Service Task before the User Task | `serviceTask_sendConfirmationMail` | Send confirmation mail | `#{sendConfirmationMailDelegate}` |
-| No path: new Service Task | `serviceTask_sendRejectionMail` | Send rejection mail | `#{sendRejectionMailDelegate}` |
+| Yes path: new Send Task before the User Task | `sendTask_sendConfirmationMail` | Send confirmation mail | `#{sendConfirmationMailDelegate}` |
+| No path: new Send Task | `sendTask_sendRejectionMail` | Send rejection mail | `#{sendRejectionMailDelegate}` |
 | No path: new End Event | `endEvent_membershipRejected` | Membership rejected | – |
 | Rename End Event | `endEvent_membershipConfirmed` | Membership confirmed | – |
+
+Claiming the seat is a **Service Task**: it calls your own business logic and sends no message to the
+outside. You bind the delegate as you did for the Send Task in Exercise 2.
 
 The no path gets the condition `${!hasEmptySpots}`. The yes path is the **default flow**: the
 engine takes it when no other condition applies, so it needs none itself.

@@ -102,7 +102,7 @@ class MembershipProcessTest {
         membershipProcess.startProcess(new Membership(id, new Email("user@example.com"), new Name("User"), new Age(age)));
         ProcessInstance instance = findProcessInstance(runtimeService, id.value().toString());
         execute(job(MembershipProcessApi.FlowNodes.StartEventSubmitRegistration.ELEMENT_ID, instance));
-        execute(job(MembershipProcessApi.FlowNodes.ServiceTaskSendConfirmationMail.ELEMENT_ID, instance));
+        execute(job(MembershipProcessApi.FlowNodes.SendTaskSendConfirmationMail.ELEMENT_ID, instance));
         return instance;
     }
 
@@ -117,7 +117,7 @@ class MembershipProcessTest {
                 .processInstanceId(instance.getProcessInstanceId()).singleResult().getId();
         taskService.complete(taskId);
         execute(job(MembershipProcessApi.FlowNodes.UserTaskConfirmMembership.ELEMENT_ID, instance));
-        execute(job(MembershipProcessApi.FlowNodes.ServiceTaskSendWelcomeMail.ELEMENT_ID, instance));
+        execute(job(MembershipProcessApi.FlowNodes.SendTaskSendWelcomeMail.ELEMENT_ID, instance));
         execute(job(MembershipProcessApi.FlowNodes.ServiceTaskNotifyCommunity.ELEMENT_ID, instance));
         execute(job(MembershipProcessApi.FlowNodes.EndEventMembershipActivated.ELEMENT_ID, instance));
 
@@ -129,11 +129,11 @@ class MembershipProcessTest {
                 .then(next -> next.gatewayHasEmptySpots())
                 .onto(next -> next.subProcessConfirmMembership())
                 .inside(MembershipProcessApi.FlowNodes.subProcessConfirmMembership(), start -> PathWalk.from(start.startEventConfirmationRequired())
-                        .then(next -> next.serviceTaskSendConfirmationMail())
+                        .then(next -> next.sendTaskSendConfirmationMail())
                         .then(next -> next.userTaskConfirmMembership())
                         .end(next -> next.endEventMembershipConfirmed()))
                 .then(next -> next.gatewayNotifyFork())
-                .then(next -> next.serviceTaskSendWelcomeMail())
+                .then(next -> next.sendTaskSendWelcomeMail())
                 .then(next -> next.gatewayNotifyJoin())
                 .end(next -> next.endEventMembershipActivated());
 
@@ -163,19 +163,19 @@ class MembershipProcessTest {
 
         // when
         execute(job(MembershipProcessApi.FlowNodes.StartEventSubmitRegistration.ELEMENT_ID, instance));
-        execute(job(MembershipProcessApi.FlowNodes.ServiceTaskSendRejectionMail.ELEMENT_ID, instance));
+        execute(job(MembershipProcessApi.FlowNodes.SendTaskSendRejectionMail.ELEMENT_ID, instance));
 
         // then
         var rejectionPath = PathWalk.from(MembershipProcessApi.FlowNodes.startEventSubmitRegistration())
                 .then(next -> next.serviceTaskClaimMembership())
                 .then(next -> next.gatewayHasEmptySpots())
-                .then(next -> next.serviceTaskSendRejectionMail())
+                .then(next -> next.sendTaskSendRejectionMail())
                 .end(next -> next.endEventMembershipRejected());
 
         assertThat(instance)
                 .isEnded()
                 .hasPassedInOrder(rejectionPath.getIds())
-                .hasNotPassed(MembershipProcessApi.FlowNodes.CallActivityHandleRejection.ELEMENT_ID, MembershipProcessApi.FlowNodes.ServiceTaskSendWelcomeMail.ELEMENT_ID);
+                .hasNotPassed(MembershipProcessApi.FlowNodes.CallActivityHandleRejection.ELEMENT_ID, MembershipProcessApi.FlowNodes.SendTaskSendWelcomeMail.ELEMENT_ID);
 
         verify(sendRejectionMailUseCase).sendRejectionMail(id);
     }
@@ -203,7 +203,7 @@ class MembershipProcessTest {
         assertThat(instance)
                 .isEnded()
                 .hasPassed(abortPath.getIds())
-                .hasNotPassed(MembershipProcessApi.FlowNodes.ServiceTaskSendWelcomeMail.ELEMENT_ID, MembershipProcessApi.FlowNodes.EndEventMembershipActivated.ELEMENT_ID);
+                .hasNotPassed(MembershipProcessApi.FlowNodes.SendTaskSendWelcomeMail.ELEMENT_ID, MembershipProcessApi.FlowNodes.EndEventMembershipActivated.ELEMENT_ID);
 
         verify(revokeClaimUseCase, times(1)).revokeClaim(id);
     }
@@ -250,12 +250,12 @@ class MembershipProcessTest {
         // when
         fireTimer(processEngine, MembershipProcessApi.FlowNodes.EventResendEveryDay.ELEMENT_ID);
         execute(job(jobQuery().messages().activityId(MembershipProcessApi.FlowNodes.EventResendEveryDay.ELEMENT_ID), instance));
-        execute(job(MembershipProcessApi.FlowNodes.ServiceTaskReSendConfirmationMail.ELEMENT_ID, instance));
+        execute(job(MembershipProcessApi.FlowNodes.SendTaskReSendConfirmationMail.ELEMENT_ID, instance));
         String taskId = taskService.createTaskQuery()
                 .processInstanceId(instance.getProcessInstanceId()).singleResult().getId();
         taskService.complete(taskId);
         execute(job(MembershipProcessApi.FlowNodes.UserTaskConfirmMembership.ELEMENT_ID, instance));
-        execute(job(MembershipProcessApi.FlowNodes.ServiceTaskSendWelcomeMail.ELEMENT_ID, instance));
+        execute(job(MembershipProcessApi.FlowNodes.SendTaskSendWelcomeMail.ELEMENT_ID, instance));
         execute(job(MembershipProcessApi.FlowNodes.ServiceTaskNotifyCommunity.ELEMENT_ID, instance));
         execute(job(MembershipProcessApi.FlowNodes.EndEventMembershipActivated.ELEMENT_ID, instance));
 
@@ -263,7 +263,7 @@ class MembershipProcessTest {
         assertThat(instance)
                 .isEnded()
                 .hasPassed(
-                        MembershipProcessApi.FlowNodes.ServiceTaskReSendConfirmationMail.ELEMENT_ID,
+                        MembershipProcessApi.FlowNodes.SendTaskReSendConfirmationMail.ELEMENT_ID,
                         MembershipProcessApi.FlowNodes.EndEventMembershipActivated.ELEMENT_ID);
         verify(sendConfirmationMailUseCase, times(1)).sendConfirmationMail(id);
         verify(reSendConfirmationMailUseCase, times(1)).reSendConfirmationMail(id);

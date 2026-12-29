@@ -98,16 +98,16 @@ import io.miragon.bpmn.runtime.path.PathWalk;
 var happyPath = PathWalk.from(FlowNodes.startEventSubmitRegistration())
         .then(next -> next.serviceTaskClaimMembership())
         .then(next -> next.gatewayHasEmptySpots())
-        .then(next -> next.serviceTaskSendConfirmationMail())
+        .then(next -> next.sendTaskSendConfirmationMail())
         .then(next -> next.userTaskConfirmMembership())
-        .then(next -> next.serviceTaskSendWelcomeMail())
+        .then(next -> next.sendTaskSendWelcomeMail())
         .end(next -> next.endEventMembershipConfirmed());
 
 assertThat(instance)
         .isEnded()
         .hasPassedInOrder(happyPath.getIds())
         .hasNotPassed(
-                FlowNodes.ServiceTaskSendRejectionMail.ELEMENT_ID,
+                FlowNodes.SendTaskSendRejectionMail.ELEMENT_ID,
                 FlowNodes.EndEventMembershipRejected.ELEMENT_ID);
 ```
 
@@ -148,7 +148,7 @@ Do two counter-checks, each followed by `generate-sources`:
 
 1. Rename an element in the model. The constant disappears, the test no longer compiles.
 2. Undo that and reroute a sequence flow, for example from the user task straight to the end event.
-   `next.serviceTaskSendWelcomeMail()` no longer compiles, although no ID has changed.
+   `next.sendTaskSendWelcomeMail()` no longer compiles, although no ID has changed.
 
 ## Self-check
 

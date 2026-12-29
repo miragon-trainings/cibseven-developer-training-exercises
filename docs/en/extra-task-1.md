@@ -23,7 +23,8 @@ After this exercise you can
 
 - wire up service and send tasks via the worker pattern (`@ProcessEngineWorker`) instead of `DelegateExpression`,
 - start processes, correlate messages, and complete user tasks engine-neutrally,
-- explain why external tasks make the `asyncBefore` markers unnecessary,
+- explain why external tasks make the `asyncBefore` markers unnecessary, but a parallel join still
+  needs `asyncAfter`,
 - run the same API once embedded and once remote against `/engine-rest`,
 - guarantee via an architecture test that no `org.cibseven.bpm` import is left in the code.
 
@@ -73,6 +74,14 @@ for example:
     </camunda:inputOutput>
   </bpmn:extensionElements>
 ```
+
+`sendWelcomeMail` and `notifyCommunity` run in parallel and both end in the parallel join. On these
+two, also tick **Asynchronous continuations → After** (`camunda:asyncAfter="true"`). Without it, the
+transaction that completes the external task also enters the join. If both workers finish at the same
+time, both transactions update the process instance and one fails with an `OptimisticLockingException`.
+Its task stays locked, and once the lock expires a worker fetches it again: the welcome mail goes out
+twice. With `asyncAfter`, the completion commits right after the task, and the job executor enters the
+join in separate exclusive jobs, one after the other.
 
 ### 3. Replace delegates with workers
 
@@ -260,7 +269,8 @@ service.
 ## Constraints
 
 - The `asyncBefore` markers on the service and send tasks are gone. An external task is a wait state: the
-  engine commits when it creates the task and waits until a worker completes it.
+  engine commits when it creates the task and waits until a worker completes it. Only the two tasks in
+  front of the parallel join get `asyncAfter` (see step 2).
 - The topic constants (`ServiceTasks.*`) come from the generated Process-API from
   [Exercise 4 · Add-on](exercise-04-addon.md). `bpmn-to-code` generates them only for service tasks, so
   the workers of the four send tasks name their topic as a string. It must match the topic in the
@@ -297,6 +307,7 @@ the process through the `StartProcessApi`.
 ## Self-check
 
 - [ ] All three service tasks and four send tasks are `camunda:type="external"` with a topic
+- [ ] `sendWelcomeMail` and `notifyCommunity` have `camunda:asyncAfter="true"`
 - [ ] There are no more `JavaDelegate` classes, only `@ProcessEngineWorker` workers
 - [ ] The outbound adapter uses `StartProcessApi`, `CorrelationApi`, and `UserTaskCompletionApi`
 - [ ] `@EnableProcessApplication` is removed, the `EngineCommandExecutor` bean is in place

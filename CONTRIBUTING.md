@@ -10,7 +10,7 @@ You need JDK 21. The Maven wrapper downloads the pinned Maven version on its fir
 ./mvnw clean install                                          # build and test everything
 cd services/process-application && ../../mvnw spring-boot:run # the participants' module
 cd solutions/exercise-03 && ../../mvnw spring-boot:run        # a reference solution
-./mvnw test -Dtest=ArchitectureTest                           # the architecture rules only
+./mvnw test -Dtest=ArchitectureTest -Dsurefire.failIfNoSpecifiedTests=false # the architecture rules only
 ```
 
 | What | Where |
@@ -39,7 +39,7 @@ The Maven wrapper needs `mvnw`, `mvnw.cmd` and `.mvn/`. IntelliJ imports the pro
 
 ## Architecture
 
-Every module follows a hexagonal architecture (ports and adapters). ArchUnit enforces it in the `ArchitectureTest` of `services/process-application` (and its starter copy) and `solutions/extra-task-1/process-application`:
+Every module follows a hexagonal architecture (ports and adapters). ArchUnit enforces it in the `ArchitectureTest` of `services/process-application` (and its starter copy), `solutions/extra-task-1/process-application` and `solutions/extra-task-1/logistics-service`:
 
 ```
 REST / JavaDelegates           Application              CIB seven / Database

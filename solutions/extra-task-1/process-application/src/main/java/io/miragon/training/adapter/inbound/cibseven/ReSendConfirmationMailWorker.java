@@ -2,7 +2,6 @@ package io.miragon.training.adapter.inbound.cibseven;
 
 import dev.bpmcrafters.processengine.worker.ProcessEngineWorker;
 import dev.bpmcrafters.processengine.worker.Variable;
-import io.miragon.training.adapter.process.ServiceTasks;
 import io.miragon.training.application.port.inbound.ReSendConfirmationMailUseCase;
 import io.miragon.training.domain.MembershipId;
 import org.slf4j.Logger;
@@ -22,7 +21,7 @@ public class ReSendConfirmationMailWorker {
         this.useCase = useCase;
     }
 
-    @ProcessEngineWorker(topic = ServiceTasks.RE_SEND_CONFIRMATION_MAIL)
+    @ProcessEngineWorker(topic = "reSendConfirmationMail")
     public void reSendConfirmationMail(@Variable(name = "membershipId") String membershipId) {
         log.debug("Received task to re-send confirmation mail for membership: {}", membershipId);
         useCase.reSendConfirmationMail(new MembershipId(UUID.fromString(membershipId)));

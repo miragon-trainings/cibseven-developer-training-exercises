@@ -2,7 +2,6 @@ package io.miragon.training.adapter.inbound.cibseven;
 
 import dev.bpmcrafters.processengine.worker.ProcessEngineWorker;
 import dev.bpmcrafters.processengine.worker.Variable;
-import io.miragon.training.adapter.process.ServiceTasks;
 import io.miragon.training.application.port.inbound.SendWelcomeMailUseCase;
 import io.miragon.training.domain.MembershipId;
 import org.slf4j.Logger;
@@ -22,7 +21,7 @@ public class SendWelcomeMailWorker {
         this.useCase = useCase;
     }
 
-    @ProcessEngineWorker(topic = ServiceTasks.SEND_WELCOME_MAIL)
+    @ProcessEngineWorker(topic = "sendWelcomeMail")
     public void sendWelcomeMail(@Variable(name = "membershipId") String membershipId) {
         log.debug("Received task to send welcome mail for membership: {}", membershipId);
         useCase.sendWelcomeMail(new MembershipId(UUID.fromString(membershipId)));

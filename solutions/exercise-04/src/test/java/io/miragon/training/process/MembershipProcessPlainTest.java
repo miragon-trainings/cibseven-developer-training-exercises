@@ -85,14 +85,14 @@ class MembershipProcessPlainTest {
 
         // when
         execute(job("startEvent_submitRegistration", instance));
-        execute(job("serviceTask_sendConfirmationMail", instance));
+        execute(job("sendTask_sendConfirmationMail", instance));
         String taskId = taskService.createTaskQuery()
                 .processInstanceId(instance.getProcessInstanceId())
                 .singleResult()
                 .getId();
         taskService.complete(taskId);
         execute(job("userTask_confirmMembership", instance));
-        execute(job("serviceTask_sendWelcomeMail", instance));
+        execute(job("sendTask_sendWelcomeMail", instance));
 
         // then
         assertThat(instance)
@@ -101,12 +101,12 @@ class MembershipProcessPlainTest {
                         "startEvent_submitRegistration",
                         "serviceTask_claimMembership",
                         "gateway_hasEmptySpots",
-                        "serviceTask_sendConfirmationMail",
+                        "sendTask_sendConfirmationMail",
                         "userTask_confirmMembership",
-                        "serviceTask_sendWelcomeMail",
+                        "sendTask_sendWelcomeMail",
                         "endEvent_membershipConfirmed")
                 .hasNotPassed(
-                        "serviceTask_sendRejectionMail",
+                        "sendTask_sendRejectionMail",
                         "endEvent_membershipRejected");
 
         verify(claimMembershipUseCase).claimMembership(id);
@@ -126,7 +126,7 @@ class MembershipProcessPlainTest {
 
         // when
         execute(job("startEvent_submitRegistration", instance));
-        execute(job("serviceTask_sendRejectionMail", instance));
+        execute(job("sendTask_sendRejectionMail", instance));
 
         // then
         assertThat(instance)
@@ -135,12 +135,12 @@ class MembershipProcessPlainTest {
                         "startEvent_submitRegistration",
                         "serviceTask_claimMembership",
                         "gateway_hasEmptySpots",
-                        "serviceTask_sendRejectionMail",
+                        "sendTask_sendRejectionMail",
                         "endEvent_membershipRejected")
                 .hasNotPassed(
-                        "serviceTask_sendConfirmationMail",
+                        "sendTask_sendConfirmationMail",
                         "userTask_confirmMembership",
-                        "serviceTask_sendWelcomeMail",
+                        "sendTask_sendWelcomeMail",
                         "endEvent_membershipConfirmed");
 
         verify(sendRejectionMailUseCase).sendRejectionMail(id);

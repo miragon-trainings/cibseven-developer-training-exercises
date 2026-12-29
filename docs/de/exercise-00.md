@@ -2,7 +2,7 @@
 
 > **Voraussetzung:** Kapitel 1 – du kennst BPMN als Notation: Start- und End Events, User Task und Service Task, Sequenzfluss, Exclusive Gateway und Parallel Gateway.
 > **Arbeitsverzeichnis:** ein beliebiger Ordner deiner Wahl (noch kein Code, noch kein Modul).
-> **Neu in dieser Aufgabe:** BPMN-Modeler, der fachliche Kernablauf der Mitgliedschaft als gemeinsame Landkarte.
+> **Neu in dieser Aufgabe:** BPMN-Modeler, der fachliche Kernablauf der Mitgliedschaft als gemeinsame Landkarte, Send Task.
 > **Dauer:** 20–30 Min.
 
 ## Darum geht es
@@ -49,8 +49,11 @@ ob einer frei war. Ist keiner frei, endet die Bewerbung mit einer Absage.
 | Start Event | Submit registration form |
 | Service Task | Claim membership |
 | Exclusive Gateway | Free seat available? |
-| Service Task | Send rejection mail |
+| Send Task | Send rejection mail |
 | End Event | Membership rejected |
+
+Ein **Send Task** schickt eine Nachricht an jemanden außerhalb des Prozesses, hier die Mail an die
+Bewerberin oder den Bewerber. Ein **Service Task** erledigt automatisierte Arbeit im eigenen Ablauf.
 
 Verbinde Start → *Claim membership* → *Free seat available?*. Der Pfad **No** führt zu *Send
 rejection mail* → *Membership rejected*. Den Pfad **Yes** füllst du im nächsten Schritt.
@@ -62,10 +65,10 @@ selbst.
 
 | Typ | Name |
 |---|---|
-| Service Task | Send confirmation mail |
+| Send Task | Send confirmation mail |
 | User Task | Confirm membership |
 
-Der User Task wartet auf einen Menschen, der Service Task davor erledigt ein System.
+Der User Task wartet auf einen Menschen, den Send Task davor erledigt ein System.
 
 ### 4. Die Aktivierung parallel modellieren
 
@@ -76,12 +79,12 @@ Gateway als Join:
 | Typ | Name |
 |---|---|
 | Parallel Gateway (Fork) | – |
-| Service Task | Send Welcome Mail |
+| Send Task | Send Welcome Mail |
 | Service Task | Notify community |
 | Parallel Gateway (Join) | – |
 | End Event | Membership activated |
 
-Führe *Confirm membership* in den Fork, beide Service Tasks parallel in den Join und von dort zu
+Führe *Confirm membership* in den Fork, beide Tasks parallel in den Join und von dort zu
 *Membership activated*.
 
 ### 5. Modell sichern
@@ -111,6 +114,7 @@ Bestätigung am wartenden User Task und die parallele Aktivierung. Der Modeler m
 - [ ] Der Ablauf startet mit *Submit registration form* und endet in *Membership activated* oder *Membership rejected*
 - [ ] Aktivitäten sind als Verb plus Objekt benannt, das Gateway als Frage, seine Pfade als *Yes* / *No*
 - [ ] Die Bestätigung besteht aus *Send confirmation mail* und dem User Task *Confirm membership*
+- [ ] Die drei Mails sind Send Tasks
 - [ ] Die Aktivierung läuft über einen Parallel-Fork und einen Parallel-Join
 - [ ] Der Happy Path verläuft gerade, kein Element ist unverbunden
 - [ ] Die Datei liegt als `membership.bpmn` vor

@@ -1,8 +1,8 @@
 # Aufgabe 3 – Die Anwendung übernimmt
 
-> **Voraussetzung:** Aufgabe 2 ist abgeschlossen – User Task und Service Task laufen, gestartet wird im Cockpit.
+> **Voraussetzung:** Aufgabe 2 ist abgeschlossen – User Task und Send Task laufen, gestartet wird im Cockpit.
 > **Arbeitsverzeichnis:** `services/process-application`
-> **Neu in dieser Aufgabe:** Message Start Event, Korrelation, `RuntimeService`, Business Key, REST-Endpunkt, Persistenz, Bestätigung per REST (`TaskService`), Exclusive Gateway mit Default-Flow.
+> **Neu in dieser Aufgabe:** Message Start Event, Service Task, Korrelation, `RuntimeService`, Business Key, REST-Endpunkt, Persistenz, Bestätigung per REST (`TaskService`), Exclusive Gateway mit Default-Flow.
 > **Dauer:** 60–90 Min.
 
 ## Darum geht es
@@ -53,12 +53,15 @@ Die Daten kommen per REST herein, bestätigt wird per REST.
 | Änderung | Element-ID | Name | Konfiguration |
 |---|---|---|---|
 | Start Event → **Message Start Event** | `startEvent_submitRegistration` | Submit registration form | Message Name `Message_MembershipRequested` |
-| Neuer Service Task | `serviceTask_claimMembership` | Claim membership | `#{claimMembershipDelegate}` |
+| Neuer **Service Task** | `serviceTask_claimMembership` | Claim membership | `#{claimMembershipDelegate}` |
 | Neues **Exclusive Gateway** | `gateway_hasEmptySpots` | Free seat available? | Default-Flow: Ja-Pfad |
-| Ja-Pfad: neuer Service Task vor dem User Task | `serviceTask_sendConfirmationMail` | Send confirmation mail | `#{sendConfirmationMailDelegate}` |
-| Nein-Pfad: neuer Service Task | `serviceTask_sendRejectionMail` | Send rejection mail | `#{sendRejectionMailDelegate}` |
+| Ja-Pfad: neuer Send Task vor dem User Task | `sendTask_sendConfirmationMail` | Send confirmation mail | `#{sendConfirmationMailDelegate}` |
+| Nein-Pfad: neuer Send Task | `sendTask_sendRejectionMail` | Send rejection mail | `#{sendRejectionMailDelegate}` |
 | Nein-Pfad: neues End Event | `endEvent_membershipRejected` | Membership rejected | – |
 | End Event umbenennen | `endEvent_membershipConfirmed` | Membership confirmed | – |
+
+Die Platzreservierung ist ein **Service Task**: Sie ruft eigene Fachlogik auf und schickt keine
+Nachricht nach außen. Den Delegate bindest du wie beim Send Task aus Aufgabe 2.
 
 Der Nein-Pfad bekommt die Bedingung `${!hasEmptySpots}`. Der Ja-Pfad ist der **Default-Flow**: Die
 Engine nimmt ihn, wenn keine andere Bedingung zutrifft, er braucht also selbst keine.

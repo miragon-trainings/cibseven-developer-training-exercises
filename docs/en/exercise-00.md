@@ -2,7 +2,7 @@
 
 > **Prerequisite:** Chapter 1 – you know BPMN as a notation: Start and End Events, User Task and Service Task, sequence flow, Exclusive Gateway and Parallel Gateway.
 > **Working directory:** any folder you like (no code yet, no module yet).
-> **New in this exercise:** BPMN modeler, the membership core flow as a shared map.
+> **New in this exercise:** BPMN modeler, the membership core flow as a shared map, Send Task.
 > **Duration:** 20–30 min
 
 ## What this is about
@@ -49,8 +49,11 @@ If none is free, the application ends with a rejection.
 | Start Event | Submit registration form |
 | Service Task | Claim membership |
 | Exclusive Gateway | Free seat available? |
-| Service Task | Send rejection mail |
+| Send Task | Send rejection mail |
 | End Event | Membership rejected |
+
+A **Send Task** sends a message to someone outside the process, here the mail to the applicant. A
+**Service Task** does automated work inside your own flow.
 
 Connect Start → *Claim membership* → *Free seat available?*. The **No** path leads to *Send
 rejection mail* → *Membership rejected*. You fill the **Yes** path in the next step.
@@ -62,10 +65,10 @@ themselves.
 
 | Type | Name |
 |---|---|
-| Service Task | Send confirmation mail |
+| Send Task | Send confirmation mail |
 | User Task | Confirm membership |
 
-The User Task waits for a human; the Service Task before it is handled by a system.
+The User Task waits for a human; the Send Task before it is handled by a system.
 
 ### 4. Model the activation in parallel
 
@@ -76,12 +79,12 @@ join:
 | Type | Name |
 |---|---|
 | Parallel Gateway (fork) | – |
-| Service Task | Send Welcome Mail |
+| Send Task | Send Welcome Mail |
 | Service Task | Notify community |
 | Parallel Gateway (join) | – |
 | End Event | Membership activated |
 
-Route *Confirm membership* into the fork, both service tasks in parallel into the join and from
+Route *Confirm membership* into the fork, both tasks in parallel into the join and from
 there to *Membership activated*.
 
 ### 5. Save the model
@@ -111,6 +114,7 @@ confirmation at the waiting User Task and the parallel activation. The modeler r
 - [ ] The flow starts with *Submit registration form* and ends in *Membership activated* or *Membership rejected*
 - [ ] Activities are named as verb plus object, the gateway as a question, its paths as *Yes* / *No*
 - [ ] The confirmation consists of *Send confirmation mail* and the User Task *Confirm membership*
+- [ ] The three mails are Send Tasks
 - [ ] The activation runs through a parallel fork and a parallel join
 - [ ] The happy path runs straight, no element is unconnected
 - [ ] The file exists as `membership.bpmn`

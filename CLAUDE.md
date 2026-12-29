@@ -62,7 +62,7 @@ REST / JavaDelegates           Application              CIB7 / Database
 ## Key Technologies
 
 - **CIB Seven** — Community distribution of Camunda Platform 7, runs embedded in Spring Boot
-- **JavaDelegate** — Service tasks use `DelegateExpression` (e.g. `#{sendWelcomeMailDelegate}`) to bind to Spring beans
+- **JavaDelegate** — Service and send tasks use `DelegateExpression` (e.g. `#{sendWelcomeMailDelegate}`) to bind to Spring beans
 - **ArchUnit** — Architecture tests in `ArchitectureTest.java`
 
 ## Project Structure

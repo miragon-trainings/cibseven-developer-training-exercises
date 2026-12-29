@@ -48,7 +48,7 @@ http://localhost:8080/h2-console  (JDBC-URL jdbc:h2:file:~/.cibseven-training/ex
 |---|---|---|
 | [0](../../docs/de/exercise-00.md) | Den Mitgliedschaftsablauf fachlich modellieren | Den Kernablauf der Inner-Circle-Membership rein fachlich und nur mit den Grundformen aus Kapitel 1 modellieren – der Ausgangspunkt für das ganze Training |
 | [1](../../docs/de/exercise-01.md) | Die Engine zum Laufen bringen | Das vorgegebene Start-Formular-/Manual-Task-Modell durchlaufen lassen, Cockpit und `act_*`-Tabellen der Engine kennenlernen |
-| [2](../../docs/de/exercise-02.md) | User Task und Service Task | „Confirm" zum User Task mit selbst erstellter Generated Form machen, „Send welcome mail" zum Service Task mit JavaDelegate (Start über Cockpit) |
+| [2](../../docs/de/exercise-02.md) | User Task und Send Task | „Confirm" zum User Task mit selbst erstellter Generated Form machen, „Send welcome mail" zum Send Task mit JavaDelegate (Start über Cockpit) |
 | [3](../../docs/de/exercise-03.md) | Die Anwendung übernimmt | Message Start Event, Business Key, REST-Endpunkte für Register + Confirm, Korrelation, Persistenz, Kapazitätsprüfung mit Exclusive Gateway |
 | [4](../../docs/de/exercise-04.md) | Den Prozess mit Tests absichern | Transaktionsgrenzen, Prozess-Unit-Test mit In-Memory-Engine, gemockten Use Cases, ohne laufende Anwendung, Coverage-Report |
 | [4 · Add-on](../../docs/de/exercise-04-addon.md) | Von Strings zu typsicheren Konstanten | Element-IDs als generierte Konstanten statt handgetippter Strings, Pfade compile-sicher mit `PathWalk` navigieren |

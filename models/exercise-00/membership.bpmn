@@ -13,10 +13,10 @@
       <bpmn:outgoing>flow_hasEmptySpotsToSendConfirmationMail</bpmn:outgoing>
       <bpmn:outgoing>flow_hasEmptySpotsToSendRejectionMail</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="serviceTask_sendConfirmationMail" name="Send confirmation mail">
+    <bpmn:sendTask id="sendTask_sendConfirmationMail" name="Send confirmation mail">
       <bpmn:incoming>flow_hasEmptySpotsToSendConfirmationMail</bpmn:incoming>
       <bpmn:outgoing>flow_sendConfirmationMailToConfirmMembership</bpmn:outgoing>
-    </bpmn:serviceTask>
+    </bpmn:sendTask>
     <bpmn:userTask id="userTask_confirmMembership" name="Confirm membership">
       <bpmn:incoming>flow_sendConfirmationMailToConfirmMembership</bpmn:incoming>
       <bpmn:outgoing>flow_confirmMembershipToNotifyFork</bpmn:outgoing>
@@ -26,10 +26,10 @@
       <bpmn:outgoing>flow_notifyForkToSendWelcomeMail</bpmn:outgoing>
       <bpmn:outgoing>flow_notifyForkToNotifyCommunity</bpmn:outgoing>
     </bpmn:parallelGateway>
-    <bpmn:serviceTask id="serviceTask_sendWelcomeMail" name="Send Welcome Mail">
+    <bpmn:sendTask id="sendTask_sendWelcomeMail" name="Send Welcome Mail">
       <bpmn:incoming>flow_notifyForkToSendWelcomeMail</bpmn:incoming>
       <bpmn:outgoing>flow_sendWelcomeMailToNotifyJoin</bpmn:outgoing>
-    </bpmn:serviceTask>
+    </bpmn:sendTask>
     <bpmn:serviceTask id="serviceTask_notifyCommunity" name="Notify community">
       <bpmn:incoming>flow_notifyForkToNotifyCommunity</bpmn:incoming>
       <bpmn:outgoing>flow_notifyCommunityToNotifyJoin</bpmn:outgoing>
@@ -42,27 +42,27 @@
     <bpmn:endEvent id="endEvent_membershipActivated" name="Membership activated">
       <bpmn:incoming>flow_notifyJoinToMembershipActivated</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:serviceTask id="serviceTask_sendRejectionMail" name="Send rejection mail">
+    <bpmn:sendTask id="sendTask_sendRejectionMail" name="Send rejection mail">
       <bpmn:incoming>flow_hasEmptySpotsToSendRejectionMail</bpmn:incoming>
       <bpmn:outgoing>flow_sendRejectionMailToMembershipRejected</bpmn:outgoing>
-    </bpmn:serviceTask>
+    </bpmn:sendTask>
     <bpmn:endEvent id="endEvent_membershipRejected" name="Membership rejected">
       <bpmn:incoming>flow_sendRejectionMailToMembershipRejected</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="flow_submitRegistrationToClaimMembership" sourceRef="startEvent_submitRegistration" targetRef="serviceTask_claimMembership" />
     <bpmn:sequenceFlow id="flow_claimMembershipToHasEmptySpots" sourceRef="serviceTask_claimMembership" targetRef="gateway_hasEmptySpots" />
-    <bpmn:sequenceFlow id="flow_hasEmptySpotsToSendConfirmationMail" name="Yes" sourceRef="gateway_hasEmptySpots" targetRef="serviceTask_sendConfirmationMail" />
-    <bpmn:sequenceFlow id="flow_hasEmptySpotsToSendRejectionMail" name="No" sourceRef="gateway_hasEmptySpots" targetRef="serviceTask_sendRejectionMail">
+    <bpmn:sequenceFlow id="flow_hasEmptySpotsToSendConfirmationMail" name="Yes" sourceRef="gateway_hasEmptySpots" targetRef="sendTask_sendConfirmationMail" />
+    <bpmn:sequenceFlow id="flow_hasEmptySpotsToSendRejectionMail" name="No" sourceRef="gateway_hasEmptySpots" targetRef="sendTask_sendRejectionMail">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!hasEmptySpots}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="flow_sendConfirmationMailToConfirmMembership" sourceRef="serviceTask_sendConfirmationMail" targetRef="userTask_confirmMembership" />
+    <bpmn:sequenceFlow id="flow_sendConfirmationMailToConfirmMembership" sourceRef="sendTask_sendConfirmationMail" targetRef="userTask_confirmMembership" />
     <bpmn:sequenceFlow id="flow_confirmMembershipToNotifyFork" sourceRef="userTask_confirmMembership" targetRef="gateway_notifyFork" />
-    <bpmn:sequenceFlow id="flow_notifyForkToSendWelcomeMail" sourceRef="gateway_notifyFork" targetRef="serviceTask_sendWelcomeMail" />
+    <bpmn:sequenceFlow id="flow_notifyForkToSendWelcomeMail" sourceRef="gateway_notifyFork" targetRef="sendTask_sendWelcomeMail" />
     <bpmn:sequenceFlow id="flow_notifyForkToNotifyCommunity" sourceRef="gateway_notifyFork" targetRef="serviceTask_notifyCommunity" />
-    <bpmn:sequenceFlow id="flow_sendWelcomeMailToNotifyJoin" sourceRef="serviceTask_sendWelcomeMail" targetRef="gateway_notifyJoin" />
+    <bpmn:sequenceFlow id="flow_sendWelcomeMailToNotifyJoin" sourceRef="sendTask_sendWelcomeMail" targetRef="gateway_notifyJoin" />
     <bpmn:sequenceFlow id="flow_notifyCommunityToNotifyJoin" sourceRef="serviceTask_notifyCommunity" targetRef="gateway_notifyJoin" />
     <bpmn:sequenceFlow id="flow_notifyJoinToMembershipActivated" sourceRef="gateway_notifyJoin" targetRef="endEvent_membershipActivated" />
-    <bpmn:sequenceFlow id="flow_sendRejectionMailToMembershipRejected" sourceRef="serviceTask_sendRejectionMail" targetRef="endEvent_membershipRejected" />
+    <bpmn:sequenceFlow id="flow_sendRejectionMailToMembershipRejected" sourceRef="sendTask_sendRejectionMail" targetRef="endEvent_membershipRejected" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="membership">
@@ -81,7 +81,7 @@
           <dc:Bounds x="390" y="62" width="90" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="serviceTask_sendConfirmationMail_di" bpmnElement="serviceTask_sendConfirmationMail">
+      <bpmndi:BPMNShape id="sendTask_sendConfirmationMail_di" bpmnElement="sendTask_sendConfirmationMail">
         <dc:Bounds x="520" y="80" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="userTask_confirmMembership_di" bpmnElement="userTask_confirmMembership">
@@ -90,7 +90,7 @@
       <bpmndi:BPMNShape id="gateway_notifyFork_di" bpmnElement="gateway_notifyFork">
         <dc:Bounds x="840" y="95" width="50" height="50" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="serviceTask_sendWelcomeMail_di" bpmnElement="serviceTask_sendWelcomeMail">
+      <bpmndi:BPMNShape id="sendTask_sendWelcomeMail_di" bpmnElement="sendTask_sendWelcomeMail">
         <dc:Bounds x="950" y="20" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="serviceTask_notifyCommunity_di" bpmnElement="serviceTask_notifyCommunity">
@@ -105,7 +105,7 @@
           <dc:Bounds x="1200" y="145" width="82" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="serviceTask_sendRejectionMail_di" bpmnElement="serviceTask_sendRejectionMail">
+      <bpmndi:BPMNShape id="sendTask_sendRejectionMail_di" bpmnElement="sendTask_sendRejectionMail">
         <dc:Bounds x="520" y="240" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="endEvent_membershipRejected_di" bpmnElement="endEvent_membershipRejected">
@@ -126,7 +126,7 @@
         <di:waypoint x="460" y="120" />
         <di:waypoint x="520" y="120" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="479" y="102" width="18" height="14" />
+          <dc:Bounds x="468" y="102" width="33" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="flow_hasEmptySpotsToSendRejectionMail_di" bpmnElement="flow_hasEmptySpotsToSendRejectionMail">
@@ -134,7 +134,7 @@
         <di:waypoint x="435" y="280" />
         <di:waypoint x="520" y="280" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="443" y="190" width="15" height="14" />
+          <dc:Bounds x="443" y="262" width="26" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="flow_sendConfirmationMailToConfirmMembership_di" bpmnElement="flow_sendConfirmationMailToConfirmMembership">

@@ -1,15 +1,15 @@
-# Aufgabe 2 – User Task und Service Task
+# Aufgabe 2 – User Task und Send Task
 
 > **Voraussetzung:** Aufgabe 1 ist abgeschlossen – die Engine startet und deployt `membership.bpmn`.
 > **Arbeitsverzeichnis:** `services/process-application`
-> **Neu in dieser Aufgabe:** Prozess-Key, Element-ID, User Task, Wait State, Generated Form am User Task, Service Task, JavaDelegate, Delegate Expression.
+> **Neu in dieser Aufgabe:** Prozess-Key, Element-ID, User Task, Wait State, Generated Form am User Task, Send Task ausführen, JavaDelegate, Delegate Expression.
 > **Dauer:** 45–60 Min.
 
 ## Darum geht es
 
 Der Prozess aus Aufgabe 1 läuft durch, ohne dass jemand etwas tut: „Confirm" wartet auf niemanden,
 „Send welcome mail" verschickt nichts. Du machst aus dem einen Platzhalter einen **User Task**, an
-dem die Instanz auf einen Menschen wartet, und aus dem anderen einen **Service Task**, den dein
+dem die Instanz auf einen Menschen wartet, und aus dem anderen einen **Send Task**, den dein
 Java-Code ausführt.
 
 > *„Ein Task, der nicht wartet, ist kein Task – der ist Durchgangsverkehr."*
@@ -20,7 +20,7 @@ Nach dieser Aufgabe kannst du
 
 - einen Manual Task in einen **User Task** mit selbst erstellter Generated Form umwandeln,
 - einen **Wait State** in den Runtime-Tabellen (`act_ru_execution`, `act_ru_task`) wiederfinden,
-- einen Service Task über eine **Delegate Expression** an einen **JavaDelegate** binden,
+- einen Send Task über eine **Delegate Expression** an einen **JavaDelegate** binden,
 - die Schichten einer Ausführung benennen: Delegate → Use Case → Service.
 
 ## Ziel-Modell
@@ -69,16 +69,17 @@ Panel und nicht im XML. Speichere die Datei nach jeder Änderung. Wirf zuerst ei
 `email` wird aus der gleichnamigen Prozessvariable des Start-Formulars vorbefüllt. `confirmed` wird
 beim Abschließen als neue Prozessvariable gespeichert.
 
-### 3. „Send welcome mail" in einen Service Task umwandeln
+### 3. „Send welcome mail" in einen Send Task umwandeln
 
-Ändere im selben Modell den Typ von „Send welcome mail" auf **Service Task** und binde ihn an den Delegate:
+Ändere im selben Modell den Typ von „Send welcome mail" auf **Send Task** und binde ihn an den Delegate:
 
 | Element | Typ | Element-ID | Name | Delegate Expression |
 |---|---|---|---|---|
-| Willkommens-Mail | Service Task | `serviceTask_sendWelcomeMail` | Send Welcome Mail | `#{sendWelcomeMailDelegate}` |
+| Willkommens-Mail | Send Task | `sendTask_sendWelcomeMail` | Send Welcome Mail | `#{sendWelcomeMailDelegate}` |
 
 Die Delegate Expression nennt die Spring-Bean, die die Engine aufruft, wenn die Instanz diesen Task
-erreicht.
+erreicht. Das Umschlag-Symbol sagt nur, *was* der Task fachlich tut: Er schickt eine Nachricht nach außen.
+Technisch führt die Engine einen Send Task genauso aus wie einen Service Task.
 
 ### 4. `SendWelcomeMailDelegate` implementieren
 
@@ -120,14 +121,14 @@ und schließe den Task ab.
 ## Randbedingungen
 
 - **Element-ID-Konvention**, ab jetzt verbindlich: `startEvent_`, `endEvent_`, `userTask_`,
-  `serviceTask_`, `manualTask_`, `gateway_`, `subProcess_`, `boundaryEvent_`.
+  `sendTask_`, `serviceTask_`, `manualTask_`, `gateway_`, `subProcess_`, `boundaryEvent_`.
 - Der Delegate ist ein Adapter: Er liest Prozessvariablen und ruft einen Use Case auf. Fachlogik
   gehört in den Service.
 - Gestartet und bestätigt wird weiterhin über das Cockpit.
 
 ## Erwartetes Ergebnis
 
-Nach dem Abschließen des User Tasks läuft der Service Task, und im Log erscheint:
+Nach dem Abschließen des User Tasks läuft der Send Task, und im Log erscheint:
 
 ```
 Sending welcome mail to alice@miravelo.com
@@ -139,7 +140,7 @@ Die Instanz endet an `Member joined`, die beiden Abfragen aus Schritt 5 liefern 
 
 - [ ] `userTask_confirmMembership` ist ein User Task mit einer Generated Form (`email`, `confirmed`)
 - [ ] Eine gestartete Instanz wartet am User Task, `act_ru_task` enthält eine Zeile
-- [ ] `serviceTask_sendWelcomeMail` nutzt `#{sendWelcomeMailDelegate}`
+- [ ] `sendTask_sendWelcomeMail` nutzt `#{sendWelcomeMailDelegate}`
 - [ ] Der Delegate liest `email` aus der `DelegateExecution` und ruft den Use Case auf
 - [ ] Nach dem Abschließen steht die Log-Zeile im Log, und die Instanz endet an `Member joined`
 

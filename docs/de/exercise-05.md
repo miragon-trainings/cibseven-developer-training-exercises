@@ -37,7 +37,7 @@ Fasse Bestätigungs-Mail und Bestätigung im eingebetteten Subprozess `subProces
 | Element | Typ | Element-ID | Name |
 |---|---|---|---|
 | Start | None Start Event | `startEvent_confirmationRequired` | – |
-| Bestätigungs-Mail | Service Task | `serviceTask_sendConfirmationMail` | Send confirmation mail |
+| Bestätigungs-Mail | Send Task | `sendTask_sendConfirmationMail` | Send confirmation mail |
 | Bestätigung | User Task | `userTask_confirmMembership` | Confirm membership |
 | Ende | None End Event | `endEvent_membershipConfirmed` | Membership confirmed |
 
@@ -62,7 +62,7 @@ Ergänze die Pfade hinter den Boundary Events:
 
 | Element | Typ | Element-ID | Name | Konfiguration |
 |---|---|---|---|---|
-| Erinnerungsmail | Service Task | `serviceTask_reSendConfirmationMail` | Re-Send confirmation mail | `#{reSendConfirmationMailDelegate}` |
+| Erinnerungsmail | Send Task | `sendTask_reSendConfirmationMail` | Re-Send confirmation mail | `#{reSendConfirmationMailDelegate}` |
 | Abbruch-Join | Exclusive Gateway | `gateway_declineJoin` | | führt beide unterbrechenden Pfade zusammen |
 | Platz freigeben | Service Task | `serviceTask_revokeClaim` | Revoke claim | `#{revokeClaimDelegate}` |
 | Ende Erinnerung | End Event | `endEvent_mailSentAgain` | Mail sent again | Ende des Erinnerungszweigs |
@@ -79,7 +79,7 @@ Setze zwischen das Ende des Subprozesses und `endEvent_membershipActivated` zwei
 
 | Element | Typ | Element-ID | Zweige |
 |---|---|---|---|
-| Fork | Parallel Gateway | `gateway_notifyFork` | → `serviceTask_sendWelcomeMail`, → `serviceTask_notifyCommunity` |
+| Fork | Parallel Gateway | `gateway_notifyFork` | → `sendTask_sendWelcomeMail`, → `serviceTask_notifyCommunity` |
 | Join | Parallel Gateway | `gateway_notifyJoin` | ← beide Zweige, → `endEvent_membershipActivated` |
 
 Der neue Service Task `serviceTask_notifyCommunity` („Notify community") nutzt
@@ -94,8 +94,8 @@ Setze die Marker nach demselben Prinzip wie in [Aufgabe 4](exercise-04.md):
 | `asyncAfter` | `event_resendEveryDay` | Die Erinnerung läuft in eigener Transaktion, der Subprozess wartet unberührt weiter |
 | `asyncAfter` | `event_abortAfter3HalfDays` | saubere Grenze vor dem Abbruch |
 | `asyncAfter` | `event_confirmationRejected` | dito für den Rückzug |
-| `asyncBefore` | `serviceTask_reSendConfirmationMail` | externer Effekt, wie alle Mail-Tasks |
-| `asyncBefore` | `serviceTask_sendWelcomeMail`, `serviceTask_notifyCommunity` | Ohne eigene Grenze würde ein fehlgeschlagener Teams-Aufruf auch die schon verschickte Willkommens-Mail wiederholen |
+| `asyncBefore` | `sendTask_reSendConfirmationMail` | externer Effekt, wie alle Mail-Tasks |
+| `asyncBefore` | `sendTask_sendWelcomeMail`, `serviceTask_notifyCommunity` | Ohne eigene Grenze würde ein fehlgeschlagener Teams-Aufruf auch die schon verschickte Willkommens-Mail wiederholen |
 
 ### 6. Use Cases und Delegates ergänzen
 
@@ -141,11 +141,11 @@ var happyPath = PathWalk.from(FlowNodes.startEventSubmitRegistration())
         .then(next -> next.gatewayHasEmptySpots())
         .onto(next -> next.subProcessConfirmMembership())
         .inside(FlowNodes.subProcessConfirmMembership(), start -> PathWalk.from(start.startEventConfirmationRequired())
-                .then(next -> next.serviceTaskSendConfirmationMail())
+                .then(next -> next.sendTaskSendConfirmationMail())
                 .then(next -> next.userTaskConfirmMembership())
                 .end(next -> next.endEventMembershipConfirmed()))
         .then(next -> next.gatewayNotifyFork())
-        .then(next -> next.serviceTaskSendWelcomeMail())
+        .then(next -> next.sendTaskSendWelcomeMail())
         .then(next -> next.gatewayNotifyJoin())
         .end(next -> next.endEventMembershipActivated());
 ```

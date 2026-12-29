@@ -29,7 +29,7 @@ Die Slides zeigen, was eine Process Engine kann; hier findest du heraus, was es 
 |---|---|---|
 | [0](docs/de/exercise-00.md) | Den Mitgliedschaftsablauf fachlich modellieren | Den Membership-Ablauf als Modell, noch ohne Code |
 | [1](docs/de/exercise-01.md) | Die Engine zum Laufen bringen | Die eingeschaltete Engine, einen ersten Prozess im Cockpit, einen Blick in die `act_*`-Tabellen |
-| [2](docs/de/exercise-02.md) | User Task und Service Task | Ein Formular zum Bestätigen, einen JavaDelegate für die Willkommens-Mail |
+| [2](docs/de/exercise-02.md) | User Task und Send Task | Ein Formular zum Bestätigen, einen JavaDelegate für die Willkommens-Mail |
 | [3](docs/de/exercise-03.md) | Die Anwendung übernimmt | REST-Endpunkte, Message-Korrelation, Persistenz und eine Kapazitätsprüfung |
 | [4](docs/de/exercise-04.md) | Den Prozess mit Tests absichern | Tests auf einer In-Memory-Engine, dazu einen Coverage-Report |
 | [4 · Add-on](docs/de/exercise-04-addon.md) | Von Strings zu typsicheren Konstanten | Optional: generierte Konstanten statt händisch getippter Element-IDs |

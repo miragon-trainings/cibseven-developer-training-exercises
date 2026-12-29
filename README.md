@@ -29,7 +29,7 @@ Slides show you what a process engine can do; this repo is where you find out wh
 |---|---|---|
 | [0](docs/en/exercise-00.md) | Model the membership flow | The membership flow as a model, before any code |
 | [1](docs/en/exercise-01.md) | Get the engine running | The engine switched on, a first process in the Cockpit, a look at the `act_*` tables |
-| [2](docs/en/exercise-02.md) | User Task and Service Task | A form to confirm, a JavaDelegate that sends the welcome mail |
+| [2](docs/en/exercise-02.md) | User Task and Send Task | A form to confirm, a JavaDelegate that sends the welcome mail |
 | [3](docs/en/exercise-03.md) | The application takes over | REST endpoints, message correlation, persistence and a capacity check |
 | [4](docs/en/exercise-04.md) | Secure the process with tests | Tests on an in-memory engine, plus a coverage report |
 | [4 · Add-on](docs/en/exercise-04-addon.md) | From strings to type-safe constants | Optional: generated constants instead of hand-typed element IDs |

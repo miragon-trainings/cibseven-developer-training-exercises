@@ -50,9 +50,9 @@ Arbeit durch eine eigene Grenze vom externen Effekt.
 |---|---|---|
 | `asyncBefore` | `startEvent_submitRegistration` | Die Korrelation legt nur die Instanz an und kehrt zurück |
 | `asyncAfter` | `userTask_confirmMembership` | Die Completion committet sofort, statt bei einem Fehler im nächsten Task mit zurückzurollen |
-| `asyncBefore` | `serviceTask_sendConfirmationMail` | Die Reservierung committet zuerst, ein Mail-Fehler wiederholt nur den Versand |
-| `asyncBefore` | `serviceTask_sendRejectionMail` | liegt sonst in derselben Transaktion wie `claimMembership` |
-| `asyncBefore` | `serviceTask_sendWelcomeMail` | externer Effekt, wie alle Mail-Tasks |
+| `asyncBefore` | `sendTask_sendConfirmationMail` | Die Reservierung committet zuerst, ein Mail-Fehler wiederholt nur den Versand |
+| `asyncBefore` | `sendTask_sendRejectionMail` | liegt sonst in derselben Transaktion wie `claimMembership` |
+| `asyncBefore` | `sendTask_sendWelcomeMail` | externer Effekt, wie alle Mail-Tasks |
 
 `claimMembership` bekommt keinen Marker: Er committet gemeinsam mit dem **Token**, der gedachten
 Spielfigur, die den aktuellen Stand einer Instanz im Modell markiert.
@@ -242,7 +242,7 @@ Aktivität die Instanz tatsächlich stand. Der Coverage-Report zeigt das Modell 
 
 ## Hinweise
 
-**Idempotenz:** Ein Retry darf einen Service Task erneut ausführen. Darf eine Aktion nur einmal
+**Idempotenz:** Ein Retry darf einen Service oder Send Task erneut ausführen. Darf eine Aktion nur einmal
 passieren (Reservierung, Zahlung), muss sie vor der Grenze committen oder idempotent sein.
 
 **Coverage als Quality Gate (optional):** Eine statische, verschachtelte `@TestConfiguration` mit

@@ -1,15 +1,15 @@
-# Exercise 2 – User Task and Service Task
+# Exercise 2 – User Task and Send Task
 
 > **Prerequisite:** Exercise 1 is complete – the engine starts and deploys `membership.bpmn`.
 > **Working directory:** `services/process-application`
-> **New in this exercise:** process key, element ID, User Task, wait state, Generated Form on the User Task, Service Task, JavaDelegate, Delegate Expression.
+> **New in this exercise:** process key, element ID, User Task, wait state, Generated Form on the User Task, executing a Send Task, JavaDelegate, Delegate Expression.
 > **Duration:** 45–60 min
 
 ## What this is about
 
 The process from Exercise 1 runs through without anyone doing anything: "Confirm" waits for nobody,
 "Send welcome mail" sends nothing. You turn one placeholder into a **User Task**, where the
-instance waits for a human, and the other into a **Service Task**, which your Java code
+instance waits for a human, and the other into a **Send Task**, which your Java code
 executes.
 
 > *"A task that doesn't wait isn't a task – it's through traffic."*
@@ -20,7 +20,7 @@ After this exercise you can
 
 - convert a Manual Task into a **User Task** with a self-made Generated Form,
 - find a **wait state** in the runtime tables (`act_ru_execution`, `act_ru_task`),
-- bind a Service Task to a **JavaDelegate** via a **Delegate Expression**,
+- bind a Send Task to a **JavaDelegate** via a **Delegate Expression**,
 - name the layers of an execution: Delegate → Use Case → Service.
 
 ## Target model
@@ -69,16 +69,17 @@ Change the type of "Confirm" to **User Task** and create a Generated Form under 
 `email` is pre-filled from the process variable of the same name from the start form. `confirmed`
 is stored as a new process variable on completion.
 
-### 3. Convert "Send welcome mail" into a Service Task
+### 3. Convert "Send welcome mail" into a Send Task
 
-In the same model, change the type of "Send welcome mail" to **Service Task** and bind it to the delegate:
+In the same model, change the type of "Send welcome mail" to **Send Task** and bind it to the delegate:
 
 | Element | Type | Element ID | Name | Delegate Expression |
 |---|---|---|---|---|
-| Welcome mail | Service Task | `serviceTask_sendWelcomeMail` | Send Welcome Mail | `#{sendWelcomeMailDelegate}` |
+| Welcome mail | Send Task | `sendTask_sendWelcomeMail` | Send Welcome Mail | `#{sendWelcomeMailDelegate}` |
 
 The Delegate Expression names the Spring bean the engine calls when the instance reaches this
-task.
+task. The envelope icon only says *what* the task does at the business level: it sends a message to the
+outside. Technically, the engine executes a Send Task exactly like a Service Task.
 
 ### 4. Implement `SendWelcomeMailDelegate`
 
@@ -120,14 +121,14 @@ the task.
 ## Constraints
 
 - **Element ID convention**, binding from now on: `startEvent_`, `endEvent_`, `userTask_`,
-  `serviceTask_`, `manualTask_`, `gateway_`, `subProcess_`, `boundaryEvent_`.
+  `sendTask_`, `serviceTask_`, `manualTask_`, `gateway_`, `subProcess_`, `boundaryEvent_`.
 - The delegate is an adapter: it reads process variables and calls a use case. Business logic
   belongs in the service.
 - Starting and confirming still happen via the Cockpit.
 
 ## Expected result
 
-After you complete the User Task, the Service Task runs, and the log shows:
+After you complete the User Task, the Send Task runs, and the log shows:
 
 ```
 Sending welcome mail to alice@miravelo.com
@@ -139,7 +140,7 @@ The instance ends at `Member joined`; the two queries from step 5 no longer retu
 
 - [ ] `userTask_confirmMembership` is a User Task with a Generated Form (`email`, `confirmed`)
 - [ ] A started instance waits at the User Task, `act_ru_task` contains one row
-- [ ] `serviceTask_sendWelcomeMail` uses `#{sendWelcomeMailDelegate}`
+- [ ] `sendTask_sendWelcomeMail` uses `#{sendWelcomeMailDelegate}`
 - [ ] The delegate reads `email` from the `DelegateExecution` and calls the use case
 - [ ] After completion the log line appears in the log, and the instance ends at `Member joined`
 

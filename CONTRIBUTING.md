@@ -39,7 +39,7 @@ The Maven wrapper needs `mvnw`, `mvnw.cmd` and `.mvn/`. IntelliJ imports the pro
 
 ## Architecture
 
-Every module follows a hexagonal architecture (ports and adapters), enforced by ArchUnit in `ArchitectureTest`:
+Every module follows a hexagonal architecture (ports and adapters). ArchUnit enforces it in the `ArchitectureTest` of `services/process-application` (and its starter copy) and `solutions/extra-task-1/process-application`:
 
 ```
 REST / JavaDelegates           Application              CIB seven / Database
@@ -50,6 +50,8 @@ REST / JavaDelegates           Application              CIB seven / Database
 ```
 
 The domain has no framework imports; adapters depend only on application ports.
+
+The solutions `exercise-01` to `exercise-07` have no `ArchitectureTest` of their own. To check one, load it into `services/process-application` (see below); the module's test stays in place.
 
 ## Changing the starter or a solution
 

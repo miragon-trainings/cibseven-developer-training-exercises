@@ -31,6 +31,8 @@ public class ArchitectureTest {
             .whereLayer("InPorts").mayOnlyBeAccessedByLayers("Application", "InAdapters")
             .whereLayer("OutPorts").mayOnlyBeAccessedByLayers("Application", "OutAdapters")
             .whereLayer("Application").mayOnlyBeAccessedByLayers("InAdapters")
+            .whereLayer("InAdapters").mayNotBeAccessedByAnyLayer()
+            .whereLayer("OutAdapters").mayNotBeAccessedByAnyLayer()
             .whereLayer("ProcessApi").mayOnlyBeAccessedByLayers("InAdapters", "OutAdapters");
 
     @ArchTest

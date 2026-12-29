@@ -43,6 +43,19 @@ jobs:
       - name: Build
         run: ./mvnw clean verify
 
+      # Fail if the build regenerated a process API that differs from the committed one. Only the solutions
+      # commit it; services/process-application is the participants' working module and stays out.
+      - name: Verify Generated Process API
+        run: |
+          generated=':(glob)solutions/**/src/main/java/**/adapter/process/**'
+          stale=$(git status --porcelain --untracked-files=all -- "$generated")
+          if [ -n "$stale" ]; then
+            echo "::error::The committed process API is out of date. Run './mvnw generate-sources' and commit the result."
+            echo "$stale"
+            git --no-pager diff -- "$generated"
+            exit 1
+          fi
+
       # The tests run on the test classpath, where test-scoped dependencies can hide one that is
       # missing at runtime (e.g. spring-tx after the process-engine-worker 0.9.0 bump). So start every
       # solution service once on its runtime classpath, the way participants run it.

@@ -36,7 +36,7 @@
       <bpmn:outgoing>flow_notifyForkToSendWelcomeMail</bpmn:outgoing>
       <bpmn:outgoing>flow_notifyForkToNotifyCommunity</bpmn:outgoing>
     </bpmn:parallelGateway>
-    <bpmn:sendTask id="sendTask_sendWelcomeMail" name="Send Welcome Mail" camunda:type="external" camunda:topic="sendWelcomeMail">
+    <bpmn:sendTask id="sendTask_sendWelcomeMail" name="Send Welcome Mail" camunda:asyncAfter="true" camunda:type="external" camunda:topic="sendWelcomeMail">
       <bpmn:extensionElements>
         <camunda:inputOutput>
           <camunda:inputParameter name="membershipId">${membershipId}</camunda:inputParameter>
@@ -45,7 +45,7 @@
       <bpmn:incoming>flow_notifyForkToSendWelcomeMail</bpmn:incoming>
       <bpmn:outgoing>flow_sendWelcomeMailToNotifyJoin</bpmn:outgoing>
     </bpmn:sendTask>
-    <bpmn:serviceTask id="serviceTask_notifyCommunity" name="Notify community" camunda:type="external" camunda:topic="notifyCommunity">
+    <bpmn:serviceTask id="serviceTask_notifyCommunity" name="Notify community" camunda:asyncAfter="true" camunda:type="external" camunda:topic="notifyCommunity">
       <bpmn:incoming>flow_notifyForkToNotifyCommunity</bpmn:incoming>
       <bpmn:outgoing>flow_notifyCommunityToNotifyJoin</bpmn:outgoing>
     </bpmn:serviceTask>
